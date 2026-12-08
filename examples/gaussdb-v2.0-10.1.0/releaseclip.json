@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "name": "GaussDB V2.0-10.1.0 公开说明",
+  "aspect": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "durationSec": {
+    "min": 30,
+    "max": 60
+  },
+  "language": "zh-CN",
+  "paths": {
+    "changelog": "changelog.md",
+    "script": "script.md",
+    "checklist": "review-checklist.md",
+    "provenance": "provenance.md",
+    "renderJob": "render-job.json",
+    "composition": "composition/index.html",
+    "mediaDir": "media"
+  },
+  "media": []
+}

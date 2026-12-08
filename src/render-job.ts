@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import type { ChangelogDoc } from "./changelog.js";
+import { composeHtml } from "./compose.js";
 import type { ProjectConfig } from "./project.js";
 import { planBeats, type Beat } from "./timing.js";
 
@@ -151,7 +152,7 @@ export function buildRenderJob(input: {
           entryFile: "相对 HyperFrames 项目目录的入口 HTML，默认 index.html。",
           videoFrameFormat: "界面录屏建议 png，减少文字边缘的压缩脏边。取值 auto、jpg、png。",
           dimensions:
-            "1080×1920 写在下方 HTML 的 data-width / data-height 里。HyperFrames 以合成文件为准，不读取本 JSON 的 width 去改画布。",
+            "1080×1920 写在下方 HTML 的 data-width / data-height 里。HyperFrames 以合成文件为准，不读取本 JSON 的 width 去改画布。compositionSketch 是完整 HTML，并会另存为 composition/index.html。",
         },
       },
       compositionAttributes: [
@@ -162,7 +163,16 @@ export function buildRenderJob(input: {
         "data-height",
         "data-track-index",
       ],
-      compositionSketch: compositionSketch(input.doc.title, plan.beats, plan.totalSec, input.config.width, input.config.height),
+      compositionSketch: composeHtml({
+        title: input.doc.title,
+        beats: plan.beats,
+        totalSec: plan.totalSec,
+        width: input.config.width,
+        height: input.config.height,
+        disclaimer: input.doc.disclaimer,
+        kicker: input.doc.kicker,
+        eyebrow: input.doc.eyebrow,
+      }),
     },
     scenes,
     nextSteps: [
@@ -170,35 +180,11 @@ export function buildRenderJob(input: {
         ? "先改口播稿，再逐项完成复核清单。"
         : "还没有口播稿。先运行 releaseclip script，再填写复核清单。",
       "素材只用已写入来源记录、并且授权已核实的本地文件。",
-      "另建 HyperFrames 项目，把 compositionSketch 当作 index.html 的起点。本命令没有安装或调用 HyperFrames。",
+      "composition/index.html 是同一份画面草稿。浏览器打开后可用 ?scene=hook 看单帧。本命令没有安装或调用 HyperFrames。",
       "在那个项目里运行 npx hyperframes preview，确认后再运行 npx hyperframes render。",
       "releaseclip 不上传、不代发。",
     ],
   };
-}
-
-function compositionSketch(
-  title: string,
-  beats: readonly Beat[],
-  totalSec: number,
-  width: number,
-  height: number,
-): string {
-  const clips = beats
-    .map((beat) => {
-      const duration = beat.endSec - beat.startSec;
-      const label = beat.role === "outro" ? "详见更新日志" : beat.title;
-      return `  <p class="clip" data-start="${beat.startSec}" data-duration="${duration}" data-track-index="1">${escapeHtml(label)}</p>`;
-    })
-    .join("\n");
-  return `<div id="stage" data-composition-id="releaseclip" data-start="0" data-duration="${totalSec}" data-width="${width}" data-height="${height}">
-  <!-- Replace copy with the reviewed script. Use only files listed in provenance.md. Do not add an audio element unless that license is recorded. -->
-${clips}
-</div>`;
-}
-
-function escapeHtml(value: string): string {
-  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
 export function parseFps(value: string): number {

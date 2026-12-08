@@ -1,6 +1,6 @@
 {
   "name": "releaseclip",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Turn a product changelog and local media into a short vertical video draft, a review checklist, and an asset provenance log.",
   "type": "module",
   "bin": {

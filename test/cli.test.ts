@@ -117,7 +117,12 @@ test("init, script, checklist, and render run without a network call", () => {
       releaseclip: { status: string; executed: boolean; hyperframesInvoked: boolean };
       video: { durationHintSec: number; fitsTarget: boolean; width: number; height: number };
       audio: { music: string };
-      hyperframes: { invoked: boolean; repository: string; producer: { createRenderJob: { fps: number; quality: string } } };
+      hyperframes: {
+        invoked: boolean;
+        repository: string;
+        compositionSketch: string;
+        producer: { createRenderJob: { fps: number; quality: string } };
+      };
       scenes: Array<{ title: string }>;
       inputs: { script: { present: boolean; sha256: string | null }; changelog: { sha256: string | null } };
     };
@@ -137,6 +142,14 @@ test("init, script, checklist, and render run without a network call", () => {
     assert.equal(job.scenes[1]?.title, "新增：批量改期");
     assert.equal(job.inputs.script.present, true);
     assert.equal(typeof job.inputs.changelog.sha256, "string");
+    assert.match(job.hyperframes.compositionSketch, /data-width="1080"/);
+    assert.match(job.hyperframes.compositionSketch, /data-height="1920"/);
+    assert.match(job.hyperframes.compositionSketch, /data-no-timeline="true"/);
+    assert.match(job.hyperframes.compositionSketch, /Noto Sans CJK SC/);
+    assert.doesNotMatch(job.hyperframes.compositionSketch, /<audio[\s>]/i);
+    const composition = readFileSync(path.join(dir, "composition/index.html"), "utf8");
+    assert.match(composition, /岚记 1\.4\.0/);
+    assert.match(render.stdout, /画面草稿/);
 
     const badQuality = run(["render", "--project", dir, "--quality", "ultra"]);
     assert.notEqual(badQuality.status, 0);

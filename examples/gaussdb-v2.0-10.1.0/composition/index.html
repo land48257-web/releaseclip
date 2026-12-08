@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>GaussDB V2.0-10.1.0</title>
+  <style>
+    :root {
+      --bg: #12171c;
+      --ink: #f3f0e8;
+      --muted: #c5ced6;
+      --dim: #8e9aa6;
+      --line: rgba(243, 240, 232, 0.16);
+      --brass: #c6a15a;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans CJK SC", "Source Han Sans SC", "WenQuanYi Micro Hei", "Droid Sans Fallback", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+    #stage {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .clip {
+      position: absolute;
+      inset: 0;
+      visibility: hidden;
+      padding: 154px 97px 134px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .clip.is-first { visibility: visible; }
+    .kicker-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 24px;
+      min-height: 40px;
+    }
+    .kicker {
+      margin: 0;
+      color: var(--brass);
+      font-size: 28px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .index {
+      margin: 0;
+      color: var(--dim);
+      font-size: 26px;
+      line-height: 1.2;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      font-variant-numeric: tabular-nums;
+    }
+    .rule {
+      width: 64px;
+      height: 3px;
+      margin: 36px 0 40px;
+      background: var(--brass);
+    }
+    h1 {
+      margin: 0;
+      max-width: 886px;
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: 0;
+      text-wrap: pretty;
+    }
+    .mid {
+      margin-top: 48px;
+      max-width: 886px;
+    }
+    .mid p {
+      margin: 0 0 18px;
+      font-size: 36px;
+      line-height: 1.5;
+      font-weight: 400;
+      color: var(--ink);
+      text-wrap: pretty;
+    }
+    .code {
+      margin-top: 8px;
+      font-family: "Noto Sans Mono", "DejaVu Sans Mono", ui-monospace, monospace;
+      font-size: 30px;
+      line-height: 1.4;
+      color: var(--brass);
+      overflow-wrap: anywhere;
+    }
+    .foot {
+      margin-top: 52px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      max-width: 886px;
+    }
+    .fine {
+      margin: 0 0 14px;
+      font-size: 28px;
+      line-height: 1.45;
+      color: var(--muted);
+      text-wrap: pretty;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .disclaimer {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.45;
+      color: var(--dim);
+    }
+  </style>
+</head>
+<body>
+  <!-- Original typography for a product-update card. No audio, no third-party logos. -->
+  <div id="stage" data-composition-id="releaseclip" data-start="0" data-duration="54" data-width="1080" data-height="1920" data-no-timeline="true">
+    <section id="hook" class="clip is-first" data-start="0" data-duration="6" data-track-index="0">
+      <div class="top">
+        <div class="kicker-row">
+          <p class="kicker">GaussDB</p>
+          <p class="index">2026.10</p>
+        </div>
+        <div class="rule"></div>
+        <h1 style="font-size:104px">V2.0-10.1.0</h1>
+      </div>
+      <div class="mid">
+        <p>GaussDB V2.0-10.1.0，内核 507.1.0。</p>
+        <p>这次只讲三件运维更新。</p>
+      </div>
+      <div class="foot">
+        <p class="fine">内核 507.1.0 来自公开的引擎版本对应表。公告时间是 2026 年 10 月。</p>
+        <p class="disclaimer">第三方解读，依据华为云公开文档，非华为云官方发布</p>
+      </div>
+    </section>
+    <section id="point-1" class="clip" data-start="6" data-duration="14" data-track-index="0">
+      <div class="top">
+        <div class="kicker-row">
+          <p class="kicker">GaussDB</p>
+          <p class="index">01  /  03</p>
+        </div>
+        <div class="rule"></div>
+        <h1 style="font-size:80px">在线重新加密</h1>
+      </div>
+      <div class="mid">
+        <p>集中式、M 兼容：表加密可开关、可轮转，只影响之后写入的数据。</p>
+        <p>重新加密走在线 VACUUM FULL，进度可查。</p>
+        <p class="code">gs_stat_progress_online_ddl()</p>
+      </div>
+      <div class="foot">
+        <p class="fine">仅集中式，M 兼容。不适用于分布式。</p>
+        <p class="disclaimer">第三方解读，依据华为云公开文档，非华为云官方发布</p>
+      </div>
+    </section>
+    <section id="point-2" class="clip" data-start="20" data-duration="14" data-track-index="0">
+      <div class="top">
+        <div class="kicker-row">
+          <p class="kicker">GaussDB</p>
+          <p class="index">02  /  03</p>
+        </div>
+        <div class="rule"></div>
+        <h1 style="font-size:80px">备机读<br />默认 RC</h1>
+      </div>
+      <div class="mid">
+        <p>极致 RTO 回放时，备机读支持 RC 和 RR，默认 RC，也可以改。</p>
+        <p>规格写明，性能达到主机的百分之八十；日志追上时，新鲜度小于一秒。</p>
+      </div>
+      <div class="foot">
+        <p class="fine">现有极致 RTO 回放，集中式和分布式都有。不是默认关闭的新框架。</p>
+        <p class="disclaimer">第三方解读，依据华为云公开文档，非华为云官方发布</p>
+      </div>
+    </section>
+    <section id="point-3" class="clip" data-start="34" data-duration="14" data-track-index="0">
+      <div class="top">
+        <div class="kicker-row">
+          <p class="kicker">GaussDB</p>
+          <p class="index">03  /  03</p>
+        </div>
+        <div class="rule"></div>
+        <h1 style="font-size:80px">失败与回滚<br />写入审计</h1>
+      </div>
+      <div class="mid">
+        <p>传统审计会记下执行错误的 SQL，也会记下 ROLLBACK、ROLLBACK TO SAVEPOINT 和 ROLLBACK PREPARED。</p>
+        <p>这些记录可以写成纯文本。</p>
+        <p>集中式和分布式都支持。</p>
+      </div>
+      <div class="foot">
+        <p class="fine">纯文本由单独的 GUC 开关控制。</p>
+        <p class="disclaimer">第三方解读，依据华为云公开文档，非华为云官方发布</p>
+      </div>
+    </section>
+    <section id="outro" class="clip" data-start="48" data-duration="6" data-track-index="0">
+      <div class="top">
+        <div class="kicker-row">
+          <p class="kicker">GaussDB</p>
+          <p class="index">2026.10</p>
+        </div>
+        <div class="rule"></div>
+        <h1 style="font-size:80px">以公告为准</h1>
+      </div>
+      <div class="mid">
+        <p>细节以公开公告为准。</p>
+        <p>本片不是华为云官方发布。</p>
+      </div>
+      <div class="foot">
+        <p class="disclaimer">第三方解读，依据华为云公开文档，非华为云官方发布</p>
+      </div>
+    </section>
+  </div>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var scene = params.get("scene");
+      if (!scene) return;
+      document.querySelectorAll(".clip").forEach(function (node) {
+        node.style.visibility = node.id === scene ? "visible" : "hidden";
+      });
+    })();
+  </script>
+</body>
+</html>
