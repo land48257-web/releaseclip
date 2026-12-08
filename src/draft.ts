@@ -11,6 +11,8 @@ export interface ScriptDraft {
   markdown: string;
   mode: "placeholder" | "model";
   model?: string;
+  /** Placeholder copy was taken from lines the editor marked 口播 or 演示. */
+  authored?: boolean;
 }
 
 export interface CreateScriptInput {
@@ -58,8 +60,11 @@ export async function createScript(input: CreateScriptInput): Promise<ScriptDraf
   const modelEnv = resolveModelEnv(input.env);
   const generatedAt = (input.now ?? new Date()).toISOString();
   if (!modelEnv.apiKey) {
+    const authored =
+      input.doc.hookSpoken.length > 0 || input.doc.sections.some((section) => section.voiceAuthored);
     return {
       mode: "placeholder",
+      authored,
       markdown: buildPlaceholder({
         doc: input.doc,
         sourceLabel: input.sourceLabel,
@@ -98,11 +103,12 @@ export function buildPlaceholder(input: {
   const authored =
     input.doc.hookSpoken.length > 0 || input.doc.sections.some((section) => section.voiceAuthored);
   const intro = authored
-    ? "未设置 `RELEASECLIP_API_KEY` 或 `OPENAI_API_KEY`，所以没有调用大模型。旁白使用更新日志里标成「口播」的句子，范围来自同节的「约束」。发布前仍要人核对。这不是成片，也不能直接发布。"
+    ? "没有调用大模型。旁白是更新日志里标成「口播」的句子，约束留在稿外，不进画面。发布前仍要人核对事实。这不是成片，也不能直接发布。"
     : "未设置 `RELEASECLIP_API_KEY` 或 `OPENAI_API_KEY`，所以没有调用大模型。下面按更新日志铺成可以先念一遍的句子。旁白草稿等于日志原文，发布前要改成口语。这不是成片，也不能直接发布。";
   const timingExplain = plan.explicit
     ? "秒数来自更新日志里的 `releaseclip` 时长标注。改口播时可以一并改标注。"
     : "秒数是均分的草稿。人对着产品改完以后，节奏通常会变，见 `script.example.md`。";
+  const status = authored ? "口播稿（未调用模型）" : "占位稿（未调用模型）";
   const readThrough = authored ? `\n## 口播连读\n\n${readAloud(plan.beats, sectionTitles)}\n` : "";
   const omitted = input.doc.sections.filter((section) => section.omit).map((section) => section.heading);
   const heldBack = [...omitted.map((heading) => `${heading}（标注为不入片）`), ...plan.deferred.map((heading) => `${heading}（未排入 60 秒）`)];
@@ -110,7 +116,7 @@ export function buildPlaceholder(input: {
     heldBack.length > 0 ? `\n## 未排入画面\n\n${heldBack.map((item) => `- ${item}`).join("\n")}\n` : "";
   return `# 短视频口播草稿
 
-- 状态：占位稿（未调用模型）
+- 状态：${status}
 - 来源：${input.sourceLabel}
 - 目标：竖屏 9:16，30–60 秒，只做产品演示
 - 生成时间：${input.generatedAt}

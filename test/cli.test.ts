@@ -144,7 +144,8 @@ test("init, script, checklist, and render run without a network call", () => {
     assert.equal(typeof job.inputs.changelog.sha256, "string");
     assert.match(job.hyperframes.compositionSketch, /data-width="1080"/);
     assert.match(job.hyperframes.compositionSketch, /data-height="1920"/);
-    assert.match(job.hyperframes.compositionSketch, /data-no-timeline="true"/);
+    assert.match(job.hyperframes.compositionSketch, /__timelines\["releaseclip"\]/);
+    assert.doesNotMatch(job.hyperframes.compositionSketch, /data-no-timeline/);
     assert.match(job.hyperframes.compositionSketch, /Noto Sans CJK SC/);
     assert.doesNotMatch(job.hyperframes.compositionSketch, /<audio[\s>]/i);
     const composition = readFileSync(path.join(dir, "composition/index.html"), "utf8");

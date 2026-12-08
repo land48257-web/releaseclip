@@ -74,9 +74,14 @@ export function composeHtml(input: {
       padding: ${padTop}px ${padX}px ${padBottom}px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      background: transparent;
     }
     .clip.is-first { visibility: visible; }
+    .sheet {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
     .kicker-row {
       display: flex;
       justify-content: space-between;
@@ -107,72 +112,127 @@ export function composeHtml(input: {
       margin: 36px 0 40px;
       background: var(--brass);
     }
+    .title-slot {
+      min-height: 230px;
+      display: flex;
+      align-items: flex-end;
+    }
     h1 {
       margin: 0;
       max-width: ${width - padX * 2}px;
       font-weight: 700;
-      line-height: 1.18;
+      line-height: 1.22;
       letter-spacing: 0;
-      text-wrap: pretty;
     }
     .mid {
-      margin-top: 48px;
+      margin-top: 40px;
       max-width: ${width - padX * 2}px;
+      flex: 1;
     }
-    .mid p {
-      margin: 0 0 18px;
-      font-size: 36px;
-      line-height: 1.5;
+    .line {
+      margin: 0;
+      font-size: 34px;
+      line-height: 1.7;
       font-weight: 400;
       color: var(--ink);
-      text-wrap: pretty;
+      white-space: nowrap;
     }
     .code {
-      margin-top: 8px;
+      margin: 28px 0 0;
       font-family: "Noto Sans Mono", "DejaVu Sans Mono", ui-monospace, monospace;
       font-size: 30px;
       line-height: 1.4;
       color: var(--brass);
-      overflow-wrap: anywhere;
+      white-space: nowrap;
     }
     .foot {
-      margin-top: 52px;
-      padding-top: 24px;
+      padding-top: 28px;
       border-top: 1px solid var(--line);
       max-width: ${width - padX * 2}px;
     }
-    .fine {
-      margin: 0 0 14px;
-      font-size: 28px;
-      line-height: 1.45;
-      color: var(--muted);
-      text-wrap: pretty;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
     .disclaimer {
       margin: 0;
-      font-size: 24px;
+      font-size: 26px;
       line-height: 1.45;
       color: var(--dim);
+      white-space: nowrap;
     }
+    .rise { opacity: 0; }
+    .clip.is-first .rise { opacity: 1; }
   </style>
 </head>
 <body>
   <!-- Original typography for a product-update card. No audio, no third-party logos. -->
-  <div id="stage" data-composition-id="releaseclip" data-start="0" data-duration="${input.totalSec}" data-width="${width}" data-height="${height}" data-no-timeline="true">
+  <div id="stage" data-composition-id="releaseclip" data-start="0" data-duration="${input.totalSec}" data-width="${width}" data-height="${height}">
 ${clips}
   </div>
   <script>
     (function () {
       var params = new URLSearchParams(window.location.search);
       var scene = params.get("scene");
-      if (!scene) return;
-      document.querySelectorAll(".clip").forEach(function (node) {
-        node.style.visibility = node.id === scene ? "visible" : "hidden";
-      });
+      if (scene) {
+        document.querySelectorAll(".clip").forEach(function (node) {
+          node.style.visibility = node.id === scene ? "visible" : "hidden";
+        });
+        var shown = document.getElementById(scene);
+        if (shown) {
+          shown.querySelectorAll(".rise").forEach(function (node) {
+            node.style.opacity = "1";
+            node.style.transform = "none";
+          });
+        }
+        return;
+      }
+      var cues = ${JSON.stringify(input.beats.map((beat, index) => ({
+        id: beat.id,
+        start: beat.startSec,
+        end: beat.endSec,
+        last: index === input.beats.length - 1,
+      })))};
+      var duration = ${input.totalSec};
+      var now = 0;
+      function clamp01(value) { return value < 0 ? 0 : value > 1 ? 1 : value; }
+      function easeOut(value) { return 1 - Math.pow(1 - value, 3); }
+      function easeIn(value) { return value * value; }
+      function place(node, opacity, y) {
+        node.style.opacity = String(opacity);
+        node.style.transform = "translateY(" + y.toFixed(2) + "px)";
+      }
+      function renderAt(time) {
+        cues.forEach(function (cue) {
+          var nodes = document.querySelectorAll("#" + cue.id + " .rise");
+          nodes.forEach(function (node, index) {
+            var progress = clamp01((time - (cue.start + index * 0.08)) / 0.55);
+            var eased = easeOut(progress);
+            place(node, eased, 16 * (1 - eased));
+          });
+          var sheet = document.querySelector("#" + cue.id + " .sheet");
+          if (!sheet) return;
+          if (cue.last || time < cue.end - 0.4) {
+            sheet.style.opacity = "1";
+            return;
+          }
+          var leave = easeIn(clamp01((time - (cue.end - 0.4)) / 0.4));
+          sheet.style.opacity = String(1 - leave);
+        });
+      }
+      function seek(time) {
+        now = Number(time) || 0;
+        renderAt(now);
+        return timeline;
+      }
+      var timeline = {
+        seek: seek,
+        time: function (time) { return arguments.length ? seek(time) : now; },
+        totalTime: function (time) { return arguments.length ? seek(time) : now; },
+        duration: function () { return duration; },
+        totalDuration: function () { return duration; },
+        pause: function () { return timeline; },
+        getChildren: function () { return []; }
+      };
+      window.__timelines = window.__timelines || {};
+      window.__timelines["releaseclip"] = timeline;
+      seek(0);
     })();
   </script>
 </body>
@@ -193,32 +253,39 @@ function renderClip(
 ): string {
   const title = visibleTitle(beat);
   const size = titleSize(title, beat.role);
-  const lines = screenLines(beat.spoken)
-    .map((line) => `        <p>${escapeHtml(line)}</p>`)
+  const body = cardLines(beat)
+    .map((line) => `          <p class="line rise">${escapeHtml(line)}</p>`)
     .join("\n");
-  const code = beat.code ? `        <p class="code">${escapeHtml(beat.code)}</p>\n` : "";
-  const fine = beat.constraints[0]
-    ? `        <p class="fine">${escapeHtml(beat.constraints[0])}</p>\n`
-    : "";
+  const code = beat.code ? `          <p class="code rise">${escapeHtml(beat.code)}</p>\n` : "";
   const side = sideLabel(beat, ctx);
   const kicker = ctx.kicker?.trim() || (beat.role === "outro" ? "说明" : "产品更新");
   const duration = beat.endSec - beat.startSec;
   const firstClass = ctx.first ? " is-first" : "";
   return `    <section id="${escapeHtml(beat.id)}" class="clip${firstClass}" data-start="${beat.startSec}" data-duration="${duration}" data-track-index="0">
-      <div class="top">
-        <div class="kicker-row">
-          <p class="kicker">${escapeHtml(kicker)}</p>
-          <p class="index">${escapeHtml(side)}</p>
+      <div class="sheet">
+        <div class="top">
+          <div class="kicker-row rise">
+            <p class="kicker">${escapeHtml(kicker)}</p>
+            <p class="index">${escapeHtml(side)}</p>
+          </div>
+          <div class="rule rise"></div>
+          <div class="title-slot">
+            <h1 class="rise" style="font-size:${size}px">${titleHtml(title)}</h1>
+          </div>
         </div>
-        <div class="rule"></div>
-        <h1 style="font-size:${size}px">${titleHtml(title)}</h1>
-      </div>
-      <div class="mid">
-${lines ? `${lines}\n` : ""}${code}      </div>
-      <div class="foot">
-${fine}        <p class="disclaimer">${escapeHtml(ctx.disclaimer)}</p>
+        <div class="mid">
+${body ? `${body}\n` : ""}${code}        </div>
+        <div class="foot rise">
+          <p class="disclaimer">${escapeHtml(ctx.disclaimer)}</p>
+        </div>
       </div>
     </section>`;
+}
+
+function cardLines(beat: Beat): string[] {
+  if (beat.lines.length > 0) return beat.lines;
+  if (beat.role === "outro") return [];
+  return screenLines(beat.spoken);
 }
 
 function visibleTitle(beat: Beat): string {

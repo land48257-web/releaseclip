@@ -19,6 +19,7 @@ export interface Beat {
   caption?: string;
   visual?: string;
   code?: string;
+  lines: string[];
   voiceAuthored: boolean;
 }
 
@@ -73,6 +74,7 @@ export function planBeats(doc: ChangelogDoc): BeatPlan {
     caption: doc.hookCaption,
     visual: doc.hookVisual,
     code: doc.hookCode,
+    lines: doc.hookLines,
     voiceAuthored: doc.hookSpoken.length > 0,
   });
   cursor += hookSec;
@@ -96,6 +98,7 @@ export function planBeats(doc: ChangelogDoc): BeatPlan {
       spoken: [],
       constraints: [],
       notes: [],
+      lines: [],
       voiceAuthored: false,
     });
   }
@@ -143,6 +146,7 @@ function pointBeat(
     caption: section.caption,
     visual: section.visual,
     code: section.code,
+    lines: section.lines,
     voiceAuthored: section.voiceAuthored,
   };
 }

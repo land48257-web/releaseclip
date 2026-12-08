@@ -13,6 +13,8 @@ export interface ChangelogSection {
   caption?: string;
   visual?: string;
   code?: string;
+  /** On-screen lines, already broken to the card width. */
+  lines: string[];
   /** True when an 口播 or 演示 line was written on purpose. */
   voiceAuthored: boolean;
 }
@@ -33,13 +35,14 @@ export interface ChangelogDoc {
   hookConstraints: string[];
   hookNotes: string[];
   hookCode?: string;
+  hookLines: string[];
 }
 
 const HEADING = /^(#{1,6})\s+(.+?)\s*#*$/;
 const BULLET = /^(?:[-*+]|\d+[.)])\s+(.+)$/;
 const DIRECTIVE = /^<!--\s*releaseclip:\s*(.*?)\s*-->$/;
 const LABEL =
-  /^(口播|演示|字幕|画面|规格及约束|交付形态|不支持|约束|规格|备注|代码)\s*[:：]\s*(.*)$/;
+  /^(口播|演示|字幕|画面|排版|规格及约束|交付形态|不支持|约束|规格|备注|代码)\s*[:：]\s*(.*)$/;
 
 interface Pending {
   omit: boolean;
@@ -55,6 +58,7 @@ interface Classified {
   caption?: string;
   visual?: string;
   code?: string;
+  lines: string[];
 }
 
 /**
@@ -204,6 +208,7 @@ export function parseChangelog(markdown: string): ChangelogDoc {
     hookConstraints: hook.constraints,
     hookNotes: hook.notes,
     hookCode: hook.code,
+    hookLines: hook.lines,
   };
 }
 
@@ -222,6 +227,7 @@ function emptySection(heading: string, level: number): ChangelogSection {
     spoken: [],
     constraints: [],
     notes: [],
+    lines: [],
     voiceAuthored: false,
   };
 }
@@ -256,6 +262,7 @@ function finishSection(section: ChangelogSection): void {
   section.caption = fromBullets.caption ?? fromBody.caption;
   section.visual = fromBullets.visual ?? fromBody.visual;
   section.code = fromBullets.code ?? fromBody.code;
+  section.lines = [...fromBullets.lines, ...fromBody.lines];
 }
 
 function classifyLines(lines: readonly string[]): Classified {
@@ -266,6 +273,7 @@ function classifyLines(lines: readonly string[]): Classified {
   let caption: string | undefined;
   let visual: string | undefined;
   let code: string | undefined;
+  const layout: string[] = [];
   for (const line of lines) {
     const match = LABEL.exec(line.trim());
     if (!match) {
@@ -292,12 +300,15 @@ function classifyLines(lines: readonly string[]): Classified {
       case "代码":
         code = code ? `${code} ${rest}` : rest;
         break;
+      case "排版":
+        layout.push(rest);
+        break;
       default:
         constraints.push(rest);
         break;
     }
   }
-  return { plain, authored, constraints, notes, caption, visual, code };
+  return { plain, authored, constraints, notes, caption, visual, code, lines: layout };
 }
 
 function applyDirective(

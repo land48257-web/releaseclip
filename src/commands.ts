@@ -159,7 +159,7 @@ export async function writeScript(options: {
   if (draft.mode === "placeholder") {
     return {
       lines: [
-        `已写入口播占位稿：${outPath}`,
+        draft.authored ? `已写入口播稿：${outPath}` : `已写入口播占位稿：${outPath}`,
         "未设置 RELEASECLIP_API_KEY 或 OPENAI_API_KEY，没有调用模型。",
         `下一步：releaseclip checklist --project ${projectDir}`,
       ],
@@ -239,6 +239,7 @@ export async function writeRenderHandoff(options: {
     changelog: await inputRecord(config.paths.changelog, changelogPath),
     script: await inputRecord(config.paths.script, scriptPath),
     provenance: await inputRecord(config.paths.provenance, provenancePath),
+    externalEncode: await readExternalEncode(projectDir),
   });
   const outPath = resolveInProject(projectDir, options.out ?? config.paths.renderJob);
   await mkdir(path.dirname(outPath), { recursive: true });
@@ -252,10 +253,43 @@ export async function writeRenderHandoff(options: {
     lines: [
       `已写入交接配置（未渲染）：${outPath}`,
       `已写入画面草稿：${compositionPath}`,
-      "本命令没有调用 HyperFrames，也没有生成 MP4。",
+      job.externalEncode
+        ? `本命令没有调用 HyperFrames，也没有生成 MP4。另行核验的成片见 ${job.externalEncode.file}。`
+        : "本命令没有调用 HyperFrames，也没有生成 MP4。",
       "下一步：",
       ...job.nextSteps.map((step, index) => `${index + 1}. ${step}`),
     ],
+  };
+}
+
+async function readExternalEncode(projectDir: string): Promise<
+  | { file: string; producer: string; quality: string; note: string }
+  | undefined
+> {
+  let raw: string;
+  try {
+    raw = await readFile(path.join(projectDir, "encode.json"), "utf8");
+  } catch (error) {
+    if (isEnoent(error)) return undefined;
+    throw error;
+  }
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    throw new Error("encode.json 不是合法 JSON。");
+  }
+  if (!parsed || typeof parsed !== "object") return undefined;
+  const record = parsed as { file?: unknown; producer?: unknown; quality?: unknown; note?: unknown };
+  if (typeof record.file !== "string" || typeof record.producer !== "string") return undefined;
+  return {
+    file: record.file,
+    producer: record.producer,
+    quality: typeof record.quality === "string" ? record.quality : "high",
+    note:
+      typeof record.note === "string"
+        ? record.note
+        : "另行渲染的成片。releaseclip 命令本身没有编码。",
   };
 }
 

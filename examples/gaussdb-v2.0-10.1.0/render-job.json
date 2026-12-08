@@ -6,23 +6,23 @@
     "status": "not-rendered",
     "executed": false,
     "hyperframesInvoked": false,
-    "note": "交接说明。releaseclip 没有渲染帧，没有调用 HyperFrames，也没有上传。"
+    "note": "交接说明。releaseclip 没有调用编码器。已另行核验的成片是 demo.mp4。"
   },
   "inputs": {
     "changelog": {
       "path": "changelog.md",
       "present": true,
-      "sha256": "e77a163f6af257f872bbb5b736fd1e88e916f087802601450cc4bf1b9b5e710e"
+      "sha256": "60db65c5864339b3621767dfa6c5ac6ec16f287442c8d6b75f143d6a4334d810"
     },
     "script": {
       "path": "script.md",
       "present": true,
-      "sha256": "0533a432aa6d42350d7eea847566c6478180059732ce76fe82cf5441f521ac15"
+      "sha256": "6c59bc69129c163dadd5005f90edc44af8fe47f92ddad551b5ac4f2a45bebdc8"
     },
     "provenance": {
       "path": "provenance.md",
       "present": true,
-      "sha256": "30ebf92ddc950b18971520652656abb2c85cef541475e428ee246a94253d628b"
+      "sha256": "b628dd377f80bf2bc73ce194b13f0a2e24fb0ace849b360284c93c1113f056b6"
     }
   },
   "video": {
@@ -31,13 +31,13 @@
     "height": 1920,
     "fps": 30,
     "quality": "high",
-    "durationHintSec": 54,
+    "durationHintSec": 57,
     "durationTargetSec": {
       "min": 30,
       "max": 60
     },
     "fitsTarget": true,
-    "timingNote": "按标注节拍大约 54 秒，落在 30–60 秒里。成片请以播放器计时为准。"
+    "timingNote": "按标注节拍大约 57 秒，落在 30–60 秒里。成片请以播放器计时为准。"
   },
   "audio": {
     "music": "none",
@@ -80,7 +80,7 @@
       "data-height",
       "data-track-index"
     ],
-    "compositionSketch": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"utf-8\" />\n  <meta name=\"viewport\" content=\"width=1080, height=1920\" />\n  <title>GaussDB V2.0-10.1.0</title>\n  <style>\n    :root {\n      --bg: #12171c;\n      --ink: #f3f0e8;\n      --muted: #c5ced6;\n      --dim: #8e9aa6;\n      --line: rgba(243, 240, 232, 0.16);\n      --brass: #c6a15a;\n    }\n    * { box-sizing: border-box; }\n    html, body {\n      margin: 0;\n      width: 1080px;\n      height: 1920px;\n      overflow: hidden;\n      background: var(--bg);\n      color: var(--ink);\n      font-family: \"Noto Sans CJK SC\", \"Source Han Sans SC\", \"WenQuanYi Micro Hei\", \"Droid Sans Fallback\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;\n      font-weight: 400;\n      -webkit-font-smoothing: antialiased;\n      text-rendering: geometricPrecision;\n    }\n    #stage {\n      position: relative;\n      width: 1080px;\n      height: 1920px;\n      overflow: hidden;\n      background: var(--bg);\n    }\n    .clip {\n      position: absolute;\n      inset: 0;\n      visibility: hidden;\n      padding: 154px 97px 134px;\n      display: flex;\n      flex-direction: column;\n      justify-content: center;\n    }\n    .clip.is-first { visibility: visible; }\n    .kicker-row {\n      display: flex;\n      justify-content: space-between;\n      align-items: baseline;\n      gap: 24px;\n      min-height: 40px;\n    }\n    .kicker {\n      margin: 0;\n      color: var(--brass);\n      font-size: 28px;\n      line-height: 1.2;\n      font-weight: 700;\n      letter-spacing: 0.06em;\n    }\n    .index {\n      margin: 0;\n      color: var(--dim);\n      font-size: 26px;\n      line-height: 1.2;\n      font-weight: 500;\n      letter-spacing: 0.06em;\n      font-variant-numeric: tabular-nums;\n    }\n    .rule {\n      width: 64px;\n      height: 3px;\n      margin: 36px 0 40px;\n      background: var(--brass);\n    }\n    h1 {\n      margin: 0;\n      max-width: 886px;\n      font-weight: 700;\n      line-height: 1.18;\n      letter-spacing: 0;\n      text-wrap: pretty;\n    }\n    .mid {\n      margin-top: 48px;\n      max-width: 886px;\n    }\n    .mid p {\n      margin: 0 0 18px;\n      font-size: 36px;\n      line-height: 1.5;\n      font-weight: 400;\n      color: var(--ink);\n      text-wrap: pretty;\n    }\n    .code {\n      margin-top: 8px;\n      font-family: \"Noto Sans Mono\", \"DejaVu Sans Mono\", ui-monospace, monospace;\n      font-size: 30px;\n      line-height: 1.4;\n      color: var(--brass);\n      overflow-wrap: anywhere;\n    }\n    .foot {\n      margin-top: 52px;\n      padding-top: 24px;\n      border-top: 1px solid var(--line);\n      max-width: 886px;\n    }\n    .fine {\n      margin: 0 0 14px;\n      font-size: 28px;\n      line-height: 1.45;\n      color: var(--muted);\n      text-wrap: pretty;\n      display: -webkit-box;\n      -webkit-line-clamp: 3;\n      -webkit-box-orient: vertical;\n      overflow: hidden;\n    }\n    .disclaimer {\n      margin: 0;\n      font-size: 24px;\n      line-height: 1.45;\n      color: var(--dim);\n    }\n  </style>\n</head>\n<body>\n  <!-- Original typography for a product-update card. No audio, no third-party logos. -->\n  <div id=\"stage\" data-composition-id=\"releaseclip\" data-start=\"0\" data-duration=\"54\" data-width=\"1080\" data-height=\"1920\" data-no-timeline=\"true\">\n    <section id=\"hook\" class=\"clip is-first\" data-start=\"0\" data-duration=\"6\" data-track-index=\"0\">\n      <div class=\"top\">\n        <div class=\"kicker-row\">\n          <p class=\"kicker\">GaussDB</p>\n          <p class=\"index\">2026.10</p>\n        </div>\n        <div class=\"rule\"></div>\n        <h1 style=\"font-size:104px\">V2.0-10.1.0</h1>\n      </div>\n      <div class=\"mid\">\n        <p>GaussDB V2.0-10.1.0，内核 507.1.0。</p>\n        <p>这次只讲三件运维更新。</p>\n      </div>\n      <div class=\"foot\">\n        <p class=\"fine\">内核 507.1.0 来自公开的引擎版本对应表。公告时间是 2026 年 10 月。</p>\n        <p class=\"disclaimer\">第三方解读，依据华为云公开文档，非华为云官方发布</p>\n      </div>\n    </section>\n    <section id=\"point-1\" class=\"clip\" data-start=\"6\" data-duration=\"14\" data-track-index=\"0\">\n      <div class=\"top\">\n        <div class=\"kicker-row\">\n          <p class=\"kicker\">GaussDB</p>\n          <p class=\"index\">01  /  03</p>\n        </div>\n        <div class=\"rule\"></div>\n        <h1 style=\"font-size:80px\">在线重新加密</h1>\n      </div>\n      <div class=\"mid\">\n        <p>集中式、M 兼容：表加密可开关、可轮转，只影响之后写入的数据。</p>\n        <p>重新加密走在线 VACUUM FULL，进度可查。</p>\n        <p class=\"code\">gs_stat_progress_online_ddl()</p>\n      </div>\n      <div class=\"foot\">\n        <p class=\"fine\">仅集中式，M 兼容。不适用于分布式。</p>\n        <p class=\"disclaimer\">第三方解读，依据华为云公开文档，非华为云官方发布</p>\n      </div>\n    </section>\n    <section id=\"point-2\" class=\"clip\" data-start=\"20\" data-duration=\"14\" data-track-index=\"0\">\n      <div class=\"top\">\n        <div class=\"kicker-row\">\n          <p class=\"kicker\">GaussDB</p>\n          <p class=\"index\">02  /  03</p>\n        </div>\n        <div class=\"rule\"></div>\n        <h1 style=\"font-size:80px\">备机读<br />默认 RC</h1>\n      </div>\n      <div class=\"mid\">\n        <p>极致 RTO 回放时，备机读支持 RC 和 RR，默认 RC，也可以改。</p>\n        <p>规格写明，性能达到主机的百分之八十；日志追上时，新鲜度小于一秒。</p>\n      </div>\n      <div class=\"foot\">\n        <p class=\"fine\">现有极致 RTO 回放，集中式和分布式都有。不是默认关闭的新框架。</p>\n        <p class=\"disclaimer\">第三方解读，依据华为云公开文档，非华为云官方发布</p>\n      </div>\n    </section>\n    <section id=\"point-3\" class=\"clip\" data-start=\"34\" data-duration=\"14\" data-track-index=\"0\">\n      <div class=\"top\">\n        <div class=\"kicker-row\">\n          <p class=\"kicker\">GaussDB</p>\n          <p class=\"index\">03  /  03</p>\n        </div>\n        <div class=\"rule\"></div>\n        <h1 style=\"font-size:80px\">失败与回滚<br />写入审计</h1>\n      </div>\n      <div class=\"mid\">\n        <p>传统审计会记下执行错误的 SQL，也会记下 ROLLBACK、ROLLBACK TO SAVEPOINT 和 ROLLBACK PREPARED。</p>\n        <p>这些记录可以写成纯文本。</p>\n        <p>集中式和分布式都支持。</p>\n      </div>\n      <div class=\"foot\">\n        <p class=\"fine\">纯文本由单独的 GUC 开关控制。</p>\n        <p class=\"disclaimer\">第三方解读，依据华为云公开文档，非华为云官方发布</p>\n      </div>\n    </section>\n    <section id=\"outro\" class=\"clip\" data-start=\"48\" data-duration=\"6\" data-track-index=\"0\">\n      <div class=\"top\">\n        <div class=\"kicker-row\">\n          <p class=\"kicker\">GaussDB</p>\n          <p class=\"index\">2026.10</p>\n        </div>\n        <div class=\"rule\"></div>\n        <h1 style=\"font-size:80px\">以公告为准</h1>\n      </div>\n      <div class=\"mid\">\n        <p>细节以公开公告为准。</p>\n        <p>本片不是华为云官方发布。</p>\n      </div>\n      <div class=\"foot\">\n        <p class=\"disclaimer\">第三方解读，依据华为云公开文档，非华为云官方发布</p>\n      </div>\n    </section>\n  </div>\n  <script>\n    (function () {\n      var params = new URLSearchParams(window.location.search);\n      var scene = params.get(\"scene\");\n      if (!scene) return;\n      document.querySelectorAll(\".clip\").forEach(function (node) {\n        node.style.visibility = node.id === scene ? \"visible\" : \"hidden\";\n      });\n    })();\n  </script>\n</body>\n</html>\n"
+    "compositionSketch": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"utf-8\" />\n  <meta name=\"viewport\" content=\"width=1080, height=1920\" />\n  <title>GaussDB V2.0-10.1.0</title>\n  <style>\n    :root {\n      --bg: #12171c;\n      --ink: #f3f0e8;\n      --muted: #c5ced6;\n      --dim: #8e9aa6;\n      --line: rgba(243, 240, 232, 0.16);\n      --brass: #c6a15a;\n    }\n    * { box-sizing: border-box; }\n    html, body {\n      margin: 0;\n      width: 1080px;\n      height: 1920px;\n      overflow: hidden;\n      background: var(--bg);\n      color: var(--ink);\n      font-family: \"Noto Sans CJK SC\", \"Source Han Sans SC\", \"WenQuanYi Micro Hei\", \"Droid Sans Fallback\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif;\n      font-weight: 400;\n      -webkit-font-smoothing: antialiased;\n      text-rendering: geometricPrecision;\n    }\n    #stage {\n      position: relative;\n      width: 1080px;\n      height: 1920px;\n      overflow: hidden;\n      background: var(--bg);\n    }\n    .clip {\n      position: absolute;\n      inset: 0;\n      visibility: hidden;\n      padding: 154px 97px 134px;\n      display: flex;\n      flex-direction: column;\n      background: transparent;\n    }\n    .clip.is-first { visibility: visible; }\n    .sheet {\n      display: flex;\n      flex-direction: column;\n      height: 100%;\n    }\n    .kicker-row {\n      display: flex;\n      justify-content: space-between;\n      align-items: baseline;\n      gap: 24px;\n      min-height: 40px;\n    }\n    .kicker {\n      margin: 0;\n      color: var(--brass);\n      font-size: 28px;\n      line-height: 1.2;\n      font-weight: 700;\n      letter-spacing: 0.06em;\n    }\n    .index {\n      margin: 0;\n      color: var(--dim);\n      font-size: 26px;\n      line-height: 1.2;\n      font-weight: 500;\n      letter-spacing: 0.06em;\n      font-variant-numeric: tabular-nums;\n    }\n    .rule {\n      width: 64px;\n      height: 3px;\n      margin: 36px 0 40px;\n      background: var(--brass);\n    }\n    .title-slot {\n      min-height: 230px;\n      display: flex;\n      align-items: flex-end;\n    }\n    h1 {\n      margin: 0;\n      max-width: 886px;\n      font-weight: 700;\n      line-height: 1.22;\n      letter-spacing: 0;\n    }\n    .mid {\n      margin-top: 40px;\n      max-width: 886px;\n      flex: 1;\n    }\n    .line {\n      margin: 0;\n      font-size: 34px;\n      line-height: 1.7;\n      font-weight: 400;\n      color: var(--ink);\n      white-space: nowrap;\n    }\n    .code {\n      margin: 28px 0 0;\n      font-family: \"Noto Sans Mono\", \"DejaVu Sans Mono\", ui-monospace, monospace;\n      font-size: 30px;\n      line-height: 1.4;\n      color: var(--brass);\n      white-space: nowrap;\n    }\n    .foot {\n      padding-top: 28px;\n      border-top: 1px solid var(--line);\n      max-width: 886px;\n    }\n    .disclaimer {\n      margin: 0;\n      font-size: 26px;\n      line-height: 1.45;\n      color: var(--dim);\n      white-space: nowrap;\n    }\n    .rise { opacity: 0; }\n    .clip.is-first .rise { opacity: 1; }\n  </style>\n</head>\n<body>\n  <!-- Original typography for a product-update card. No audio, no third-party logos. -->\n  <div id=\"stage\" data-composition-id=\"releaseclip\" data-start=\"0\" data-duration=\"57\" data-width=\"1080\" data-height=\"1920\">\n    <section id=\"hook\" class=\"clip is-first\" data-start=\"0\" data-duration=\"6\" data-track-index=\"0\">\n      <div class=\"sheet\">\n        <div class=\"top\">\n          <div class=\"kicker-row rise\">\n            <p class=\"kicker\">GaussDB</p>\n            <p class=\"index\">2026.10</p>\n          </div>\n          <div class=\"rule rise\"></div>\n          <div class=\"title-slot\">\n            <h1 class=\"rise\" style=\"font-size:104px\">V2.0-10.1.0</h1>\n          </div>\n        </div>\n        <div class=\"mid\">\n          <p class=\"line rise\">内核 507.1.0</p>\n          <p class=\"line rise\">三件更新，都和运维有关</p>\n        </div>\n        <div class=\"foot rise\">\n          <p class=\"disclaimer\">第三方解读，依据公开文档，非华为云官方发布</p>\n        </div>\n      </div>\n    </section>\n    <section id=\"point-1\" class=\"clip\" data-start=\"6\" data-duration=\"14\" data-track-index=\"0\">\n      <div class=\"sheet\">\n        <div class=\"top\">\n          <div class=\"kicker-row rise\">\n            <p class=\"kicker\">GaussDB</p>\n            <p class=\"index\">01  /  03</p>\n          </div>\n          <div class=\"rule rise\"></div>\n          <div class=\"title-slot\">\n            <h1 class=\"rise\" style=\"font-size:80px\">在线重新加密</h1>\n          </div>\n        </div>\n        <div class=\"mid\">\n          <p class=\"line rise\">集中式，M 兼容</p>\n          <p class=\"line rise\">表加密可开关，可轮转</p>\n          <p class=\"line rise\">只影响之后写入的数据</p>\n          <p class=\"line rise\">存量数据走在线 VACUUM FULL</p>\n          <p class=\"line rise\">进度可以查看</p>\n          <p class=\"code rise\">gs_stat_progress_online_ddl()</p>\n        </div>\n        <div class=\"foot rise\">\n          <p class=\"disclaimer\">第三方解读，依据公开文档，非华为云官方发布</p>\n        </div>\n      </div>\n    </section>\n    <section id=\"point-2\" class=\"clip\" data-start=\"20\" data-duration=\"16\" data-track-index=\"0\">\n      <div class=\"sheet\">\n        <div class=\"top\">\n          <div class=\"kicker-row rise\">\n            <p class=\"kicker\">GaussDB</p>\n            <p class=\"index\">02  /  03</p>\n          </div>\n          <div class=\"rule rise\"></div>\n          <div class=\"title-slot\">\n            <h1 class=\"rise\" style=\"font-size:80px\">备机读<br />默认 RC</h1>\n          </div>\n        </div>\n        <div class=\"mid\">\n          <p class=\"line rise\">极致 RTO 回放</p>\n          <p class=\"line rise\">备机读支持 RC 和 RR</p>\n          <p class=\"line rise\">默认 RC，也可以改</p>\n          <p class=\"line rise\">现有回放，不是默认关闭的新框架</p>\n          <p class=\"line rise\">性能达到主机的百分之八十</p>\n          <p class=\"line rise\">日志追上时，新鲜度小于一秒</p>\n        </div>\n        <div class=\"foot rise\">\n          <p class=\"disclaimer\">第三方解读，依据公开文档，非华为云官方发布</p>\n        </div>\n      </div>\n    </section>\n    <section id=\"point-3\" class=\"clip\" data-start=\"36\" data-duration=\"15\" data-track-index=\"0\">\n      <div class=\"sheet\">\n        <div class=\"top\">\n          <div class=\"kicker-row rise\">\n            <p class=\"kicker\">GaussDB</p>\n            <p class=\"index\">03  /  03</p>\n          </div>\n          <div class=\"rule rise\"></div>\n          <div class=\"title-slot\">\n            <h1 class=\"rise\" style=\"font-size:80px\">失败与回滚<br />写入审计</h1>\n          </div>\n        </div>\n        <div class=\"mid\">\n          <p class=\"line rise\">传统审计记下执行错误的 SQL</p>\n          <p class=\"line rise\">也会记下这三种语句</p>\n          <p class=\"line rise\">ROLLBACK</p>\n          <p class=\"line rise\">ROLLBACK TO SAVEPOINT</p>\n          <p class=\"line rise\">ROLLBACK PREPARED</p>\n          <p class=\"line rise\">可以写成纯文本</p>\n          <p class=\"line rise\">集中式和分布式都支持</p>\n        </div>\n        <div class=\"foot rise\">\n          <p class=\"disclaimer\">第三方解读，依据公开文档，非华为云官方发布</p>\n        </div>\n      </div>\n    </section>\n    <section id=\"outro\" class=\"clip\" data-start=\"51\" data-duration=\"6\" data-track-index=\"0\">\n      <div class=\"sheet\">\n        <div class=\"top\">\n          <div class=\"kicker-row rise\">\n            <p class=\"kicker\">GaussDB</p>\n            <p class=\"index\">2026.10</p>\n          </div>\n          <div class=\"rule rise\"></div>\n          <div class=\"title-slot\">\n            <h1 class=\"rise\" style=\"font-size:80px\">以公告为准</h1>\n          </div>\n        </div>\n        <div class=\"mid\">\n        </div>\n        <div class=\"foot rise\">\n          <p class=\"disclaimer\">第三方解读，依据公开文档，非华为云官方发布</p>\n        </div>\n      </div>\n    </section>\n  </div>\n  <script>\n    (function () {\n      var params = new URLSearchParams(window.location.search);\n      var scene = params.get(\"scene\");\n      if (scene) {\n        document.querySelectorAll(\".clip\").forEach(function (node) {\n          node.style.visibility = node.id === scene ? \"visible\" : \"hidden\";\n        });\n        var shown = document.getElementById(scene);\n        if (shown) {\n          shown.querySelectorAll(\".rise\").forEach(function (node) {\n            node.style.opacity = \"1\";\n            node.style.transform = \"none\";\n          });\n        }\n        return;\n      }\n      var cues = [{\"id\":\"hook\",\"start\":0,\"end\":6,\"last\":false},{\"id\":\"point-1\",\"start\":6,\"end\":20,\"last\":false},{\"id\":\"point-2\",\"start\":20,\"end\":36,\"last\":false},{\"id\":\"point-3\",\"start\":36,\"end\":51,\"last\":false},{\"id\":\"outro\",\"start\":51,\"end\":57,\"last\":true}];\n      var duration = 57;\n      var now = 0;\n      function clamp01(value) { return value < 0 ? 0 : value > 1 ? 1 : value; }\n      function easeOut(value) { return 1 - Math.pow(1 - value, 3); }\n      function easeIn(value) { return value * value; }\n      function place(node, opacity, y) {\n        node.style.opacity = String(opacity);\n        node.style.transform = \"translateY(\" + y.toFixed(2) + \"px)\";\n      }\n      function renderAt(time) {\n        cues.forEach(function (cue) {\n          var nodes = document.querySelectorAll(\"#\" + cue.id + \" .rise\");\n          nodes.forEach(function (node, index) {\n            var progress = clamp01((time - (cue.start + index * 0.08)) / 0.55);\n            var eased = easeOut(progress);\n            place(node, eased, 16 * (1 - eased));\n          });\n          var sheet = document.querySelector(\"#\" + cue.id + \" .sheet\");\n          if (!sheet) return;\n          if (cue.last || time < cue.end - 0.4) {\n            sheet.style.opacity = \"1\";\n            return;\n          }\n          var leave = easeIn(clamp01((time - (cue.end - 0.4)) / 0.4));\n          sheet.style.opacity = String(1 - leave);\n        });\n      }\n      function seek(time) {\n        now = Number(time) || 0;\n        renderAt(now);\n        return timeline;\n      }\n      var timeline = {\n        seek: seek,\n        time: function (time) { return arguments.length ? seek(time) : now; },\n        totalTime: function (time) { return arguments.length ? seek(time) : now; },\n        duration: function () { return duration; },\n        totalDuration: function () { return duration; },\n        pause: function () { return timeline; },\n        getChildren: function () { return []; }\n      };\n      window.__timelines = window.__timelines || {};\n      window.__timelines[\"releaseclip\"] = timeline;\n      seek(0);\n    })();\n  </script>\n</body>\n</html>\n"
   },
   "scenes": [
     {
@@ -100,8 +100,8 @@
       "startSec": 6,
       "endSec": 20,
       "sources": [
-        "集中式、M 兼容：表加密可开关、可轮转，只影响之后写入的数据。",
-        "重新加密走在线 VACUUM FULL，进度可查。",
+        "集中式、M 兼容。表加密可以打开、关闭，也可以轮转密钥，只影响之后写入的数据。",
+        "库里已有的数据要重新加密，走在线 VACUUM FULL。进度可以查看。",
         "约束：仅集中式，M 兼容。不适用于分布式。",
         "约束：加密打开后，新数据为密文，原存量数据仍为明文；加密关闭后，新数据为明文，已经加密的存量数据保持不变。",
         "约束：在线 VACUUM FULL 支持二级分区表。在线 DDL 和在线 VACUUM FULL 支持切换窗口和锁重试。进度用 gs_stat_progress_online_ddl() 查看。",
@@ -114,10 +114,11 @@
       "role": "point",
       "title": "极致 RTO 备机读隔离级别",
       "startSec": 20,
-      "endSec": 34,
+      "endSec": 36,
       "sources": [
-        "极致 RTO 回放时，备机读支持 RC 和 RR，默认 RC，也可以改。",
-        "规格写明，性能达到主机的百分之八十；日志追上时，新鲜度小于一秒。",
+        "极致 RTO 回放时，备机读支持 RC 和 RR。默认是 RC，也可以改。",
+        "这是现有回放，不是默认关闭的新框架。",
+        "公告里的规格：性能达到主机的百分之八十。日志追上时，新鲜度小于一秒。",
         "约束：现有极致 RTO 回放，集中式和分布式都有。不是默认关闭的新框架。",
         "约束：此前备机读只支持 RR，且不能修改，和主机默认的 RC 不一致。507.1.0 起支持 RC 和 RR，默认 RC，可修改。",
         "约束：备机读性能达到主机的 80%。备库处理日志的速度不低于主库产生日志的速度时，数据新鲜度小于 1 秒；否则与备库 RTO 有关。"
@@ -127,8 +128,8 @@
       "id": "point-3",
       "role": "point",
       "title": "传统审计记录失败语句和回滚",
-      "startSec": 34,
-      "endSec": 48,
+      "startSec": 36,
+      "endSec": 51,
       "sources": [
         "传统审计会记下执行错误的 SQL，也会记下 ROLLBACK、ROLLBACK TO SAVEPOINT 和 ROLLBACK PREPARED。",
         "这些记录可以写成纯文本。集中式和分布式都支持。",
@@ -142,14 +143,20 @@
       "id": "outro",
       "role": "outro",
       "title": "规格以公告为准",
-      "startSec": 48,
-      "endSec": 54,
+      "startSec": 51,
+      "endSec": 57,
       "sources": [
-        "细节以公开公告为准。本片不是华为云官方发布。",
+        "细节以公开公告为准。",
         "备注：不要补充优惠、路线图，或本文件没有写出的能力。"
       ]
     }
   ],
+  "externalEncode": {
+    "file": "demo.mp4",
+    "producer": "hyperframes@0.10.23",
+    "quality": "high",
+    "note": "Encoded with hyperframes render --quality high --crf 12 --fps 30. H.264, 1080×1920, 30 fps, 57.000 s, no audio, video bitrate about 290 kb/s. releaseclip did not run the encoder; this record is only a pointer."
+  },
   "nextSteps": [
     "先改口播稿，再逐项完成复核清单。",
     "素材只用已写入来源记录、并且授权已核实的本地文件。",

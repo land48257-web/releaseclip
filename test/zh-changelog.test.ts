@@ -43,6 +43,7 @@ test("口播, 约束, omit, and duration directives change the spoken cut", asyn
 - 口播：只影响新数据。
 - 约束：仅集中式
 - 字幕：短标题
+- 排版：默认 RC，也可以改
 - 代码：gs_stat()
 
 <!-- releaseclip: omit -->
@@ -84,6 +85,8 @@ test("口播, 约束, omit, and duration directives change the spoken cut", asyn
       throw new Error("should not be called");
     },
   });
+  assert.match(draft.markdown, /口播稿（未调用模型）/);
+  assert.doesNotMatch(draft.markdown, /占位稿/);
   assert.match(draft.markdown, /旁白草稿：只讲这一句。/);
   assert.match(draft.markdown, /旁白草稿：只影响新数据。/);
   assert.match(draft.markdown, /不要讲出范围外的话：\n {2}- 仅集中式/);
@@ -108,6 +111,8 @@ test("口播, 约束, omit, and duration directives change the spoken cut", asyn
   });
   const html = job.hyperframes.compositionSketch;
   assert.match(html, /短标题/);
+  assert.match(html, /默认 RC，也可以改/);
+  assert.doesNotMatch(html, /仅集中式/);
   assert.match(html, /gs_stat\(\)/);
   assert.match(html, /非官方/);
   assert.match(html, /A &lt; B/);

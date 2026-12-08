@@ -156,7 +156,7 @@ npx hyperframes render
 
 ## 真实示例：GaussDB V2.0-10.1.0
 
-`examples/gaussdb-v2.0-10.1.0/` 是一条 54 秒的竖屏字卡，用来检查中文技术公告能不能被剪成产品更新短片。素材是华为云公开文档的转述，不是华为云官方发布，也没有使用华为标识或控制台截图。
+`examples/gaussdb-v2.0-10.1.0/` 是一条约一分钟的竖屏短片，用来检查中文技术公告能不能被剪成产品更新。素材是华为云公开文档的转述，不是华为云官方发布，也没有使用华为标识或控制台截图。口播稿的状态是「口播稿（未调用模型）」：句子来自日志里的「口播」和「排版」，不是模型改写。画面按「排版」断行，进出用淡入上移和淡出，没有配乐。
 
 对照过的页面：
 
@@ -183,10 +183,12 @@ node dist/cli.js render --project examples/gaussdb-v2.0-10.1.0 --fps 30 --qualit
 ```bash
 mkdir -p /tmp/gaussdb-short
 cp examples/gaussdb-v2.0-10.1.0/composition/index.html /tmp/gaussdb-short/index.html
-npx hyperframes@0.10.23 render /tmp/gaussdb-short --output demo.mp4 --fps 30 --quality draft --workers 1
+npx hyperframes@0.10.23 render /tmp/gaussdb-short --output demo.mp4 --fps 30 --quality high --workers 1
 ```
 
-本仓库的 `npm test` 不安装、不调用 HyperFrames 或 FFmpeg。`preview/` 里的 PNG 是浏览器截的单帧，用来看字号；`demo.mp4` 是上面那次渲染的无声成片，1080×1920，30 fps，54 秒。渲染机需要能显示中文的字体，这次用的是 Noto Sans CJK SC。
+同一目录的 `encode.json` 记下这次成片。`releaseclip render` 会把它抄进 `render-job.json` 的 `externalEncode`。`releaseclip.status` 仍是 `not-rendered`，因为命令自己没有编码；核验过的文件是 `demo.mp4`。
+
+本仓库的 `npm test` 不安装、不调用 HyperFrames 或 FFmpeg。`preview/` 里的 PNG 是成片里文字已经到位的帧。渲染机需要能显示中文的字体，这次用的是 Noto Sans CJK SC。HyperFrames 会自己注入 GSAP，画面脚本只在 `window.gsap` 存在时登记时间线。
 
 ## 现状
 
@@ -195,7 +197,7 @@ npx hyperframes@0.10.23 render /tmp/gaussdb-short --output demo.mp4 --fps 30 --q
 | 步骤 | 已经有的 | 还没有的 |
 | --- | --- | --- |
 | 项目目录和模板 | `init` 会建好工作目录 | 不会去读你的产品仓库 |
-| 无 key 时的口播占位稿 | 按标题铺开；写了「口播」「约束」就会分开念 | 不会自动改成口语，也不会压成恰好 45 秒 |
+| 无 key 时的口播 | 没标口播时仍是占位稿；标了「口播」就写成口播稿，约束不进画面 | 不会调用模型，也不会压成恰好 45 秒 |
 | 中文技术公告 | 识别口播/约束/字幕，拆公告表，超时可 `fit` 或 `omit` | 不抓取网页，不理解截图 |
 | 有 key 时的模型改写 | 一次 chat completions 调用，约束单独交给模型 | 不重试，不生成语音 |
 | 复核清单 | 按日志拆出要勾的事实和范围；重跑时保留未改文案的勾选和「复核记录」 | 不观看成片，不判断授权真伪 |

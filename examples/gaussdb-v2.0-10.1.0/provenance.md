@@ -11,7 +11,7 @@
 | 字体 | 字体 | 渲染机上的 Noto Sans CJK SC、文泉驿微米黑或 Droid Sans Fallback | 按各字体许可证使用；仓库不内嵌字体文件 | 字幕 | 成片若单独再分发字体文件，需另核许可证 |
 | 背景音乐 | 音乐 | 不使用 | 不适用 | 全片 | 无配乐，无音效，无合成语音 |
 | preview/*.png | 预览静帧 | 浏览器打开 composition/index.html 加 ?scene= 后截取 | 本仓库原创画面 | 审片 | 与成片同一套字卡 |
-| demo.mp4 | 成片 | HyperFrames 0.10.23 渲染 composition/index.html，由该工具调用 FFmpeg 编码 | 本仓库原创画面 | 供审片 | 无音轨。1080×1920，30 fps，54 秒。这次渲染不是 releaseclip CLI 发起的，交接文件仍标为未由 CLI 出片 |
+| demo.mp4 | 成片 | HyperFrames 0.10.23，`--quality high --crf 12`，渲染 composition/index.html | 本仓库原创画面 | 供审片 | 无音轨。1080×1920，30 fps，57 秒。平均码率约 290 kb/s。不是 releaseclip CLI 编码的；交接文件用 externalEncode 指向它 |
 
 ## 文案出处
 

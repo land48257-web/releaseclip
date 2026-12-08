@@ -70,6 +70,13 @@ export interface RenderJob {
     sources: string[];
   }>;
   nextSteps: string[];
+  /** A file encoded outside this CLI. status stays not-rendered because releaseclip did not run the encoder. */
+  externalEncode?: {
+    file: string;
+    producer: string;
+    quality: string;
+    note: string;
+  };
 }
 
 export function sha256Text(text: string): string {
@@ -84,6 +91,7 @@ export function buildRenderJob(input: {
   changelog: InputRecord;
   script: InputRecord;
   provenance: InputRecord;
+  externalEncode?: RenderJob["externalEncode"];
 }): RenderJob {
   const plan = planBeats(input.doc);
   const scenes = plan.beats.map((beat) => ({
@@ -103,7 +111,9 @@ export function buildRenderJob(input: {
       status: "not-rendered",
       executed: false,
       hyperframesInvoked: false,
-      note: "交接说明。releaseclip 没有渲染帧，没有调用 HyperFrames，也没有上传。",
+      note: input.externalEncode
+        ? `交接说明。releaseclip 没有调用编码器。已另行核验的成片是 ${input.externalEncode.file}。`
+        : "交接说明。releaseclip 没有渲染帧，没有调用 HyperFrames，也没有上传。",
     },
     inputs: {
       changelog: input.changelog,
@@ -175,6 +185,7 @@ export function buildRenderJob(input: {
       }),
     },
     scenes,
+    ...(input.externalEncode ? { externalEncode: input.externalEncode } : {}),
     nextSteps: [
       input.script.present
         ? "先改口播稿，再逐项完成复核清单。"
