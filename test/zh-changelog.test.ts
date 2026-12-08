@@ -112,6 +112,7 @@ test("口播, 约束, omit, and duration directives change the spoken cut", asyn
   const html = job.hyperframes.compositionSketch;
   assert.match(html, /短标题/);
   assert.match(html, /默认 RC，也可以改/);
+  assert.match(html, /var step = 1\.55/);
   assert.doesNotMatch(html, /仅集中式/);
   assert.match(html, /gs_stat\(\)/);
   assert.match(html, /非官方/);

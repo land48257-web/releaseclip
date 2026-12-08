@@ -123,14 +123,14 @@
       color: var(--dim);
       white-space: nowrap;
     }
-    .rise { opacity: 0; }
-    .clip.is-first .rise { opacity: 1; }
+    .rise, .cascade { opacity: 0; }
+    .clip.is-first .rise, .clip.is-first .cascade { opacity: 1; }
   </style>
 </head>
 <body>
   <!-- Original typography for a product-update card. No audio, no third-party logos. -->
-  <div id="stage" data-composition-id="releaseclip" data-start="0" data-duration="57" data-width="1080" data-height="1920">
-    <section id="hook" class="clip is-first" data-start="0" data-duration="6" data-track-index="0">
+  <div id="stage" data-composition-id="releaseclip" data-start="0" data-duration="32" data-width="1080" data-height="1920">
+    <section id="hook" class="clip is-first" data-start="0" data-duration="4" data-track-index="0">
       <div class="sheet">
         <div class="top">
           <div class="kicker-row rise">
@@ -143,15 +143,15 @@
           </div>
         </div>
         <div class="mid">
-          <p class="line rise">内核 507.1.0</p>
-          <p class="line rise">三件更新，都和运维有关</p>
+          <p class="line cascade" data-beat="0">内核 507.1.0</p>
+          <p class="line cascade" data-beat="1">三件更新，都和运维有关</p>
         </div>
-        <div class="foot rise">
+        <div class="foot">
           <p class="disclaimer">第三方解读，依据公开文档，非华为云官方发布</p>
         </div>
       </div>
     </section>
-    <section id="point-1" class="clip" data-start="6" data-duration="14" data-track-index="0">
+    <section id="point-1" class="clip" data-start="4" data-duration="8" data-track-index="0">
       <div class="sheet">
         <div class="top">
           <div class="kicker-row rise">
@@ -164,19 +164,19 @@
           </div>
         </div>
         <div class="mid">
-          <p class="line rise">集中式，M 兼容</p>
-          <p class="line rise">表加密可开关，可轮转</p>
-          <p class="line rise">只影响之后写入的数据</p>
-          <p class="line rise">存量数据走在线 VACUUM FULL</p>
-          <p class="line rise">进度可以查看</p>
-          <p class="code rise">gs_stat_progress_online_ddl()</p>
+          <p class="line cascade" data-beat="0">集中式，M 兼容</p>
+          <p class="line cascade" data-beat="1">表加密可开关，可轮转</p>
+          <p class="line cascade" data-beat="2">只影响之后写入的数据</p>
+          <p class="line cascade" data-beat="3">存量数据走在线 VACUUM FULL</p>
+          <p class="line cascade" data-beat="4">进度可以查看</p>
+          <p class="code cascade" data-beat="4">gs_stat_progress_online_ddl()</p>
         </div>
-        <div class="foot rise">
+        <div class="foot">
           <p class="disclaimer">第三方解读，依据公开文档，非华为云官方发布</p>
         </div>
       </div>
     </section>
-    <section id="point-2" class="clip" data-start="20" data-duration="16" data-track-index="0">
+    <section id="point-2" class="clip" data-start="12" data-duration="8" data-track-index="0">
       <div class="sheet">
         <div class="top">
           <div class="kicker-row rise">
@@ -189,19 +189,18 @@
           </div>
         </div>
         <div class="mid">
-          <p class="line rise">极致 RTO 回放</p>
-          <p class="line rise">备机读支持 RC 和 RR</p>
-          <p class="line rise">默认 RC，也可以改</p>
-          <p class="line rise">现有回放，不是默认关闭的新框架</p>
-          <p class="line rise">性能达到主机的百分之八十</p>
-          <p class="line rise">日志追上时，新鲜度小于一秒</p>
+          <p class="line cascade" data-beat="0">备机读支持 RC 和 RR</p>
+          <p class="line cascade" data-beat="1">默认 RC，也可以改</p>
+          <p class="line cascade" data-beat="2">现有回放，不是默认关闭的新框架</p>
+          <p class="line cascade" data-beat="3">性能达到主机的百分之八十</p>
+          <p class="line cascade" data-beat="4">日志追上时，新鲜度小于一秒</p>
         </div>
-        <div class="foot rise">
+        <div class="foot">
           <p class="disclaimer">第三方解读，依据公开文档，非华为云官方发布</p>
         </div>
       </div>
     </section>
-    <section id="point-3" class="clip" data-start="36" data-duration="15" data-track-index="0">
+    <section id="point-3" class="clip" data-start="20" data-duration="8" data-track-index="0">
       <div class="sheet">
         <div class="top">
           <div class="kicker-row rise">
@@ -214,34 +213,32 @@
           </div>
         </div>
         <div class="mid">
-          <p class="line rise">传统审计记下执行错误的 SQL</p>
-          <p class="line rise">也会记下这三种语句</p>
-          <p class="line rise">ROLLBACK</p>
-          <p class="line rise">ROLLBACK TO SAVEPOINT</p>
-          <p class="line rise">ROLLBACK PREPARED</p>
-          <p class="line rise">可以写成纯文本</p>
-          <p class="line rise">集中式和分布式都支持</p>
+          <p class="line cascade" data-beat="0">记下执行错误的 SQL</p>
+          <p class="line cascade" data-beat="1">ROLLBACK</p>
+          <p class="line cascade" data-beat="2">ROLLBACK TO SAVEPOINT</p>
+          <p class="line cascade" data-beat="3">ROLLBACK PREPARED</p>
+          <p class="line cascade" data-beat="4">纯文本，集中式和分布式</p>
         </div>
-        <div class="foot rise">
+        <div class="foot">
           <p class="disclaimer">第三方解读，依据公开文档，非华为云官方发布</p>
         </div>
       </div>
     </section>
-    <section id="outro" class="clip" data-start="51" data-duration="6" data-track-index="0">
+    <section id="outro" class="clip" data-start="28" data-duration="4" data-track-index="0">
       <div class="sheet">
         <div class="top">
           <div class="kicker-row rise">
             <p class="kicker">GaussDB</p>
             <p class="index">2026.10</p>
           </div>
-          <div class="rule rise"></div>
+          <div class="rule draw"></div>
           <div class="title-slot">
             <h1 class="rise" style="font-size:80px">以公告为准</h1>
           </div>
         </div>
         <div class="mid">
         </div>
-        <div class="foot rise">
+        <div class="foot">
           <p class="disclaimer">第三方解读，依据公开文档，非华为云官方发布</p>
         </div>
       </div>
@@ -257,15 +254,15 @@
         });
         var shown = document.getElementById(scene);
         if (shown) {
-          shown.querySelectorAll(".rise").forEach(function (node) {
+          shown.querySelectorAll(".rise, .cascade").forEach(function (node) {
             node.style.opacity = "1";
             node.style.transform = "none";
           });
         }
         return;
       }
-      var cues = [{"id":"hook","start":0,"end":6,"last":false},{"id":"point-1","start":6,"end":20,"last":false},{"id":"point-2","start":20,"end":36,"last":false},{"id":"point-3","start":36,"end":51,"last":false},{"id":"outro","start":51,"end":57,"last":true}];
-      var duration = 57;
+      var cues = [{"id":"hook","start":0,"end":4,"last":false},{"id":"point-1","start":4,"end":12,"last":false},{"id":"point-2","start":12,"end":20,"last":false},{"id":"point-3","start":20,"end":28,"last":false},{"id":"outro","start":28,"end":32,"last":true}];
+      var duration = 32;
       var now = 0;
       function clamp01(value) { return value < 0 ? 0 : value > 1 ? 1 : value; }
       function easeOut(value) { return 1 - Math.pow(1 - value, 3); }
@@ -274,21 +271,31 @@
         node.style.opacity = String(opacity);
         node.style.transform = "translateY(" + y.toFixed(2) + "px)";
       }
+      var step = 1.55;
       function renderAt(time) {
         cues.forEach(function (cue) {
-          var nodes = document.querySelectorAll("#" + cue.id + " .rise");
-          nodes.forEach(function (node, index) {
-            var progress = clamp01((time - (cue.start + index * 0.08)) / 0.55);
-            var eased = easeOut(progress);
-            place(node, eased, 16 * (1 - eased));
+          var local = time - cue.start;
+          document.querySelectorAll("#" + cue.id + " .rise").forEach(function (node, index) {
+            var eased = easeOut(clamp01((local - index * 0.08) / 0.45));
+            place(node, eased, 14 * (1 - eased));
           });
+          document.querySelectorAll("#" + cue.id + " .cascade").forEach(function (node) {
+            var beat = Number(node.getAttribute("data-beat"));
+            var eased = easeOut(clamp01((local - (0.5 + beat * step)) / 0.4));
+            place(node, eased, 12 * (1 - eased));
+          });
+          var rule = document.querySelector("#" + cue.id + " .draw");
+          if (rule) {
+            rule.style.transformOrigin = "left center";
+            rule.style.transform = "scaleX(" + easeOut(clamp01(local / 2.6)).toFixed(3) + ")";
+          }
           var sheet = document.querySelector("#" + cue.id + " .sheet");
           if (!sheet) return;
-          if (cue.last || time < cue.end - 0.4) {
+          if (cue.last || time < cue.end - 0.35) {
             sheet.style.opacity = "1";
             return;
           }
-          var leave = easeIn(clamp01((time - (cue.end - 0.4)) / 0.4));
+          var leave = easeIn(clamp01((time - (cue.end - 0.35)) / 0.35));
           sheet.style.opacity = String(1 - leave);
         });
       }

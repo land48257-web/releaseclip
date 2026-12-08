@@ -157,8 +157,8 @@ export function composeHtml(input: {
       color: var(--dim);
       white-space: nowrap;
     }
-    .rise { opacity: 0; }
-    .clip.is-first .rise { opacity: 1; }
+    .rise, .cascade { opacity: 0; }
+    .clip.is-first .rise, .clip.is-first .cascade { opacity: 1; }
   </style>
 </head>
 <body>
@@ -176,7 +176,7 @@ ${clips}
         });
         var shown = document.getElementById(scene);
         if (shown) {
-          shown.querySelectorAll(".rise").forEach(function (node) {
+          shown.querySelectorAll(".rise, .cascade").forEach(function (node) {
             node.style.opacity = "1";
             node.style.transform = "none";
           });
@@ -198,21 +198,31 @@ ${clips}
         node.style.opacity = String(opacity);
         node.style.transform = "translateY(" + y.toFixed(2) + "px)";
       }
+      var step = 1.55;
       function renderAt(time) {
         cues.forEach(function (cue) {
-          var nodes = document.querySelectorAll("#" + cue.id + " .rise");
-          nodes.forEach(function (node, index) {
-            var progress = clamp01((time - (cue.start + index * 0.08)) / 0.55);
-            var eased = easeOut(progress);
-            place(node, eased, 16 * (1 - eased));
+          var local = time - cue.start;
+          document.querySelectorAll("#" + cue.id + " .rise").forEach(function (node, index) {
+            var eased = easeOut(clamp01((local - index * 0.08) / 0.45));
+            place(node, eased, 14 * (1 - eased));
           });
+          document.querySelectorAll("#" + cue.id + " .cascade").forEach(function (node) {
+            var beat = Number(node.getAttribute("data-beat"));
+            var eased = easeOut(clamp01((local - (0.5 + beat * step)) / 0.4));
+            place(node, eased, 12 * (1 - eased));
+          });
+          var rule = document.querySelector("#" + cue.id + " .draw");
+          if (rule) {
+            rule.style.transformOrigin = "left center";
+            rule.style.transform = "scaleX(" + easeOut(clamp01(local / 2.6)).toFixed(3) + ")";
+          }
           var sheet = document.querySelector("#" + cue.id + " .sheet");
           if (!sheet) return;
-          if (cue.last || time < cue.end - 0.4) {
+          if (cue.last || time < cue.end - 0.35) {
             sheet.style.opacity = "1";
             return;
           }
-          var leave = easeIn(clamp01((time - (cue.end - 0.4)) / 0.4));
+          var leave = easeIn(clamp01((time - (cue.end - 0.35)) / 0.35));
           sheet.style.opacity = String(1 - leave);
         });
       }
@@ -253,10 +263,14 @@ function renderClip(
 ): string {
   const title = visibleTitle(beat);
   const size = titleSize(title, beat.role);
-  const body = cardLines(beat)
-    .map((line) => `          <p class="line rise">${escapeHtml(line)}</p>`)
+  const lines = cardLines(beat);
+  const body = lines
+    .map((line, index) => `          <p class="line cascade" data-beat="${index}">${escapeHtml(line)}</p>`)
     .join("\n");
-  const code = beat.code ? `          <p class="code rise">${escapeHtml(beat.code)}</p>\n` : "";
+  const codeBeat = lines.length > 0 ? lines.length - 1 : 0;
+  const code = beat.code
+    ? `          <p class="code cascade" data-beat="${codeBeat}">${escapeHtml(beat.code)}</p>\n`
+    : "";
   const side = sideLabel(beat, ctx);
   const kicker = ctx.kicker?.trim() || (beat.role === "outro" ? "说明" : "产品更新");
   const duration = beat.endSec - beat.startSec;
@@ -268,14 +282,14 @@ function renderClip(
             <p class="kicker">${escapeHtml(kicker)}</p>
             <p class="index">${escapeHtml(side)}</p>
           </div>
-          <div class="rule rise"></div>
+          <div class="rule${beat.role === "outro" ? " draw" : " rise"}"></div>
           <div class="title-slot">
             <h1 class="rise" style="font-size:${size}px">${titleHtml(title)}</h1>
           </div>
         </div>
         <div class="mid">
 ${body ? `${body}\n` : ""}${code}        </div>
-        <div class="foot rise">
+        <div class="foot">
           <p class="disclaimer">${escapeHtml(ctx.disclaimer)}</p>
         </div>
       </div>
