@@ -92,7 +92,23 @@ demo/
 | `provenance.md` | 来源表。默认有一行「背景音乐：不使用」 |
 | `render-job.example.json` | HyperFrames 交接字段的示例 |
 
-占位稿按每条更新 8 秒均分，开场和结尾各 5 秒。示例稿是人改过的节奏，两者故意不一样。超出或不足 30–60 秒时，草稿里会直接写出来，不会假装刚好。
+没有时长标注时，占位稿按每条更新 8 秒均分，开场和结尾各 5 秒。示例稿是人改过的节奏，两者故意不一样。超出或不足 30–60 秒时，草稿里会直接写出来，不会假装刚好。
+
+更新日志里可以用这些指令，各占一整行：
+
+| 指令 | 作用 |
+| --- | --- |
+| `<!-- releaseclip: duration 12 -->` | 下一节的秒数 |
+| `<!-- releaseclip: hook 6 -->` / `<!-- releaseclip: closing 6 -->` | 开场、默认结尾的秒数 |
+| `<!-- releaseclip: omit -->` | 下一节留在日志里，但不排进成片 |
+| `<!-- releaseclip: outro -->` | 下一节当作结尾，不再另加一段空结尾 |
+| `<!-- releaseclip: fit -->` | 条目太多时只保留 60 秒里排得下的前几条，并写明未排入的标题 |
+| `<!-- releaseclip: kicker 产品名 -->` | 画面角标 |
+| `<!-- releaseclip: disclaimer 非官方发布 -->` | 每帧底部的说明 |
+
+条目里可以写 `口播：`、`字幕：`、`画面：`、`约束：`、`备注：`、`代码：`。口播只念「口播」或「演示」；约束不会被拼进口播。字幕里写 ` / ` 会在画面上换行。
+
+从公告贴来的表格，表头同时有「需求名称」（或「功能」）和「描述」（或「说明」）时，每一行会变成一节；「规格及约束」会当成约束，而不是功能本身。
 
 ## 可选：用模型改写口播
 
@@ -138,6 +154,42 @@ npx hyperframes render
 
 交接文件里的画布尺寸写在 HTML 上。HyperFrames 读合成文件，不读取这份 JSON 去改分辨率。默认没有 `<audio>`。要加音乐或音效，先在 `provenance.md` 写上许可证，确认可以商用，并且允许发到你要用的平台。
 
+## 真实示例：GaussDB V2.0-10.1.0
+
+`examples/gaussdb-v2.0-10.1.0/` 是一条 32 秒的竖屏短片，用来检查中文技术公告能不能被剪成产品更新。素材是华为云公开文档的转述，不是华为云官方发布，也没有使用华为标识或控制台截图。口播稿的状态是「口播稿（未调用模型）」：句子来自日志里的「口播」和「排版」，不是模型改写。标题先入场，正文每 1.55 秒再出现一行，没有配乐。
+
+对照过的页面：
+
+- [V2.0-10.x 内核版本发布记录](https://support.huaweicloud.com/bulletin-gaussdb/gaussdb-bulletin_0018.html)（页面更新时间 2026-10-20，取其中 V2.0-10.1.0）
+- [GaussDB 版本策略](https://support.huaweicloud.com/bulletin-gaussdb/gaussdb-bulletin_0006.html)（页面更新时间 2026-11-04）
+- [数据库引擎版本说明](https://support.huaweicloud.com/productdesc-gaussdb/gaussdb_01_012.html)（页面更新时间 2026-10-20；V2.0-10.1.0 对应内核 507.1.0）
+
+成片只讲三件事：集中式 M 兼容下的表加密与在线 VACUUM FULL、极致 RTO 回放模式的备机读隔离级别、传统审计对失败语句和 ROLLBACK 的记录。同版的 json_extract、极致 RTO 新框架、密钥管理重试和安全加固 CVE 列表留在更新日志里，并标明不入片，避免把「默认关闭」或「M 兼容不支持」讲成已经可用。
+
+```bash
+npm install
+npm run build
+node dist/cli.js script --project examples/gaussdb-v2.0-10.1.0
+node dist/cli.js checklist --project examples/gaussdb-v2.0-10.1.0
+node dist/cli.js render --project examples/gaussdb-v2.0-10.1.0 --fps 30 --quality high
+```
+
+`script` 会覆盖人工修订过的 `script.md`。这个示例目录里的口播、复核清单和来源记录是对照公告改过的；要重跑命令，先另存这三份文件。
+
+`render` 写出 `render-job.json` 和 `composition/index.html`。浏览器打开 HTML，地址后加 `?scene=hook`、`?scene=point-1`、`?scene=point-2`、`?scene=point-3` 或 `?scene=outro` 可以看单帧。默认没有音轨。`render-job.json` 里的状态保持 `not-rendered`：这条命令自己不出片。
+
+有 HyperFrames 和 FFmpeg 时，可以另开目录渲染。下面这条命令在 HyperFrames 0.10.23 上跑通过，成片就是仓库里的 `demo.mp4`：
+
+```bash
+mkdir -p /tmp/gaussdb-short
+cp examples/gaussdb-v2.0-10.1.0/composition/index.html /tmp/gaussdb-short/index.html
+npx hyperframes@0.10.23 render /tmp/gaussdb-short --output demo.mp4 --fps 30 --quality high --workers 1
+```
+
+同一目录的 `encode.json` 记下这次成片。`releaseclip render` 会把它抄进 `render-job.json` 的 `externalEncode`。`releaseclip.status` 仍是 `not-rendered`，因为命令自己没有编码；核验过的文件是 `demo.mp4`。
+
+本仓库的 `npm test` 不安装、不调用 HyperFrames 或 FFmpeg。`preview/` 里的 PNG 是成片里文字已经到位的帧。渲染机需要能显示中文的字体，这次用的是 Noto Sans CJK SC。HyperFrames 会自己注入 GSAP，画面脚本只在 `window.gsap` 存在时登记时间线。
+
 ## 现状
 
 这是可以跑通的骨架，不是完整的制作流水线。
@@ -145,11 +197,12 @@ npx hyperframes render
 | 步骤 | 已经有的 | 还没有的 |
 | --- | --- | --- |
 | 项目目录和模板 | `init` 会建好工作目录 | 不会去读你的产品仓库 |
-| 无 key 时的口播占位稿 | 按标题铺开，旁白先用日志原文 | 不会自动改成口语，也不会压成恰好 45 秒 |
-| 有 key 时的模型改写 | 一次 chat completions 调用 | 不重试，不生成语音 |
-| 复核清单 | 列出要人核对的项 | 不打勾，也不检查成片画面 |
+| 无 key 时的口播 | 没标口播时仍是占位稿；标了「口播」就写成口播稿，约束不进画面 | 不会调用模型，也不会压成恰好 45 秒 |
+| 中文技术公告 | 识别口播/约束/字幕，拆公告表，超时可 `fit` 或 `omit` | 不抓取网页，不理解截图 |
+| 有 key 时的模型改写 | 一次 chat completions 调用，约束单独交给模型 | 不重试，不生成语音 |
+| 复核清单 | 按日志拆出要勾的事实和范围；重跑时保留未改文案的勾选和「复核记录」 | 不观看成片，不判断授权真伪 |
 | 素材来源 | 登记表；`--media` 会追加行 | 不辨认截图内容，不判断授权真伪 |
-| 渲染 | 交接 JSON，以及终端里的下一步 | 不调用 HyperFrames，不输出 MP4 |
+| 渲染 | 交接 JSON，以及一份 1080×1920 的 HTML 字卡 | 不调用 HyperFrames，不输出 MP4 |
 
 ## 开发
 

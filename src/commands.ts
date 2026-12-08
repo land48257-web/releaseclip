@@ -1,7 +1,8 @@
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { fillTemplate, formatMediaList, localDate } from "./checklist.js";
+import { fillTemplate, formatClaimChecks, formatMediaList, localDate, preserveChecks } from "./checklist.js";
 import { parseChangelog } from "./changelog.js";
+import { planBeats } from "./timing.js";
 import { assertHttpBaseUrl, createScript, resolveModelEnv } from "./draft.js";
 import { packageRoot, templatesDir } from "./paths.js";
 import {
@@ -61,16 +62,10 @@ export async function initProject(options: {
   await copy("render-job.example.json", "render-job.example.json");
 
   const changelogText = await readFile(path.join(projectDir, config.paths.changelog), "utf8");
-  const sectionCount = parseChangelog(changelogText).sections.length;
-  const checklist = fillTemplate(await readFile(path.join(templatesDir(), "review-checklist.md"), "utf8"), {
-    PROJECT: config.name,
-    DATE: localDate(options.now),
-    CHANGELOG: config.paths.changelog,
-    SCRIPT: config.paths.script,
-    PROVENANCE: config.paths.provenance,
-    SECTION_COUNT: String(sectionCount),
-    MEDIA_LIST: formatMediaList(config.media),
-  });
+  const checklist = fillTemplate(
+    await readFile(path.join(templatesDir(), "review-checklist.md"), "utf8"),
+    checklistVars(config.name, config, changelogText, config.media, options.now),
+  );
   await copy("review-checklist.md", config.paths.checklist, checklist);
 
   const mediaDir = path.join(projectDir, config.paths.mediaDir);
@@ -164,7 +159,7 @@ export async function writeScript(options: {
   if (draft.mode === "placeholder") {
     return {
       lines: [
-        `已写入口播占位稿：${outPath}`,
+        draft.authored ? `已写入口播稿：${outPath}` : `已写入口播占位稿：${outPath}`,
         "未设置 RELEASECLIP_API_KEY 或 OPENAI_API_KEY，没有调用模型。",
         `下一步：releaseclip checklist --project ${projectDir}`,
       ],
@@ -200,16 +195,11 @@ export async function writeChecklist(options: {
 
   const media = mergeMedia(config.media, await listMediaDir(projectDir, config));
   const template = await readFile(path.join(templatesDir(), "review-checklist.md"), "utf8");
-  const markdown = fillTemplate(template, {
-    PROJECT: config.name,
-    DATE: localDate(options.now),
-    CHANGELOG: config.paths.changelog,
-    SCRIPT: config.paths.script,
-    PROVENANCE: config.paths.provenance,
-    SECTION_COUNT: String(parseChangelog(changelogText).sections.length),
-    MEDIA_LIST: formatMediaList(media),
-  });
+  const filled = fillTemplate(template, checklistVars(config.name, config, changelogText, media, options.now));
   const outPath = resolveInProject(projectDir, options.out ?? config.paths.checklist);
+  let previous = "";
+  if (await fileExists(outPath)) previous = await readFile(outPath, "utf8");
+  const markdown = preserveChecks(previous, filled.endsWith("\n") ? filled : `${filled}\n`);
   await mkdir(path.dirname(outPath), { recursive: true });
   await writeFile(outPath, markdown.endsWith("\n") ? markdown : `${markdown}\n`, "utf8");
   return {
@@ -249,18 +239,80 @@ export async function writeRenderHandoff(options: {
     changelog: await inputRecord(config.paths.changelog, changelogPath),
     script: await inputRecord(config.paths.script, scriptPath),
     provenance: await inputRecord(config.paths.provenance, provenancePath),
+    externalEncode: await readExternalEncode(projectDir),
   });
   const outPath = resolveInProject(projectDir, options.out ?? config.paths.renderJob);
   await mkdir(path.dirname(outPath), { recursive: true });
   await writeFile(outPath, `${JSON.stringify(job, null, 2)}\n`, "utf8");
+  const compositionPath = resolveInProject(projectDir, config.paths.composition);
+  await mkdir(path.dirname(compositionPath), { recursive: true });
+  const sketch = job.hyperframes.compositionSketch;
+  await writeFile(compositionPath, sketch.endsWith("\n") ? sketch : `${sketch}\n`, "utf8");
 
   return {
     lines: [
       `已写入交接配置（未渲染）：${outPath}`,
-      "本命令没有调用 HyperFrames，也没有生成 MP4。",
+      `已写入画面草稿：${compositionPath}`,
+      job.externalEncode
+        ? `本命令没有调用 HyperFrames，也没有生成 MP4。另行核验的成片见 ${job.externalEncode.file}。`
+        : "本命令没有调用 HyperFrames，也没有生成 MP4。",
       "下一步：",
       ...job.nextSteps.map((step, index) => `${index + 1}. ${step}`),
     ],
+  };
+}
+
+async function readExternalEncode(projectDir: string): Promise<
+  | { file: string; producer: string; quality: string; note: string }
+  | undefined
+> {
+  let raw: string;
+  try {
+    raw = await readFile(path.join(projectDir, "encode.json"), "utf8");
+  } catch (error) {
+    if (isEnoent(error)) return undefined;
+    throw error;
+  }
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    throw new Error("encode.json 不是合法 JSON。");
+  }
+  if (!parsed || typeof parsed !== "object") return undefined;
+  const record = parsed as { file?: unknown; producer?: unknown; quality?: unknown; note?: unknown };
+  if (typeof record.file !== "string" || typeof record.producer !== "string") return undefined;
+  return {
+    file: record.file,
+    producer: record.producer,
+    quality: typeof record.quality === "string" ? record.quality : "high",
+    note:
+      typeof record.note === "string"
+        ? record.note
+        : "另行渲染的成片。releaseclip 命令本身没有编码。",
+  };
+}
+
+function checklistVars(
+  projectName: string,
+  config: ProjectConfig,
+  changelogText: string,
+  media: readonly string[],
+  now?: Date,
+): Record<string, string> {
+  const doc = parseChangelog(changelogText);
+  const plan = planBeats(doc);
+  return {
+    PROJECT: projectName,
+    DATE: localDate(now),
+    CHANGELOG: config.paths.changelog,
+    SCRIPT: config.paths.script,
+    PROVENANCE: config.paths.provenance,
+    SECTION_COUNT: String(doc.sections.length),
+    TIMED_COUNT: String(plan.beats.filter((beat) => beat.role === "point").length),
+    TIMING_NOTE: plan.note,
+    CLAIM_CHECKS: formatClaimChecks(doc, plan),
+    MEDIA_LIST: formatMediaList(media),
   };
 }
 

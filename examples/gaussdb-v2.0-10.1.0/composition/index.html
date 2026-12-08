@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>GaussDB V2.0-10.1.0</title>
+  <style>
+    :root {
+      --bg: #12171c;
+      --ink: #f3f0e8;
+      --muted: #c5ced6;
+      --dim: #8e9aa6;
+      --line: rgba(243, 240, 232, 0.16);
+      --brass: #c6a15a;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans CJK SC", "Source Han Sans SC", "WenQuanYi Micro Hei", "Droid Sans Fallback", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+    #stage {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .clip {
+      position: absolute;
+      inset: 0;
+      visibility: hidden;
+      padding: 154px 97px 134px;
+      display: flex;
+      flex-direction: column;
+      background: transparent;
+    }
+    .clip.is-first { visibility: visible; }
+    .sheet {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .kicker-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 24px;
+      min-height: 40px;
+    }
+    .kicker {
+      margin: 0;
+      color: var(--brass);
+      font-size: 28px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .index {
+      margin: 0;
+      color: var(--dim);
+      font-size: 26px;
+      line-height: 1.2;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      font-variant-numeric: tabular-nums;
+    }
+    .rule {
+      width: 64px;
+      height: 3px;
+      margin: 36px 0 40px;
+      background: var(--brass);
+    }
+    .title-slot {
+      min-height: 230px;
+      display: flex;
+      align-items: flex-end;
+    }
+    h1 {
+      margin: 0;
+      max-width: 886px;
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: 0;
+    }
+    .mid {
+      margin-top: 40px;
+      max-width: 886px;
+      flex: 1;
+    }
+    .line {
+      margin: 0;
+      font-size: 34px;
+      line-height: 1.7;
+      font-weight: 400;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .code {
+      margin: 28px 0 0;
+      font-family: "Noto Sans Mono", "DejaVu Sans Mono", ui-monospace, monospace;
+      font-size: 30px;
+      line-height: 1.4;
+      color: var(--brass);
+      white-space: nowrap;
+    }
+    .foot {
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+      max-width: 886px;
+    }
+    .disclaimer {
+      margin: 0;
+      font-size: 26px;
+      line-height: 1.45;
+      color: var(--dim);
+      white-space: nowrap;
+    }
+    .rise, .cascade { opacity: 0; }
+    .clip.is-first .rise, .clip.is-first .cascade { opacity: 1; }
+  </style>
+</head>
+<body>
+  <!-- Original typography for a product-update card. No audio, no third-party logos. -->
+  <div id="stage" data-composition-id="releaseclip" data-start="0" data-duration="32" data-width="1080" data-height="1920">
+    <section id="hook" class="clip is-first" data-start="0" data-duration="4" data-track-index="0">
+      <div class="sheet">
+        <div class="top">
+          <div class="kicker-row rise">
+            <p class="kicker">GaussDB</p>
+            <p class="index">2026.10</p>
+          </div>
+          <div class="rule rise"></div>
+          <div class="title-slot">
+            <h1 class="rise" style="font-size:104px">V2.0-10.1.0</h1>
+          </div>
+        </div>
+        <div class="mid">
+          <p class="line cascade" data-beat="0">内核 507.1.0</p>
+          <p class="line cascade" data-beat="1">三件更新，都和运维有关</p>
+        </div>
+        <div class="foot">
+          <p class="disclaimer">第三方解读，依据公开文档，非华为云官方发布</p>
+        </div>
+      </div>
+    </section>
+    <section id="point-1" class="clip" data-start="4" data-duration="8" data-track-index="0">
+      <div class="sheet">
+        <div class="top">
+          <div class="kicker-row rise">
+            <p class="kicker">GaussDB</p>
+            <p class="index">01  /  03</p>
+          </div>
+          <div class="rule rise"></div>
+          <div class="title-slot">
+            <h1 class="rise" style="font-size:80px">在线重新加密</h1>
+          </div>
+        </div>
+        <div class="mid">
+          <p class="line cascade" data-beat="0">集中式，M 兼容</p>
+          <p class="line cascade" data-beat="1">表加密可开关，可轮转</p>
+          <p class="line cascade" data-beat="2">只影响之后写入的数据</p>
+          <p class="line cascade" data-beat="3">存量数据走在线 VACUUM FULL</p>
+          <p class="line cascade" data-beat="4">进度可以查看</p>
+          <p class="code cascade" data-beat="4">gs_stat_progress_online_ddl()</p>
+        </div>
+        <div class="foot">
+          <p class="disclaimer">第三方解读，依据公开文档，非华为云官方发布</p>
+        </div>
+      </div>
+    </section>
+    <section id="point-2" class="clip" data-start="12" data-duration="8" data-track-index="0">
+      <div class="sheet">
+        <div class="top">
+          <div class="kicker-row rise">
+            <p class="kicker">GaussDB</p>
+            <p class="index">02  /  03</p>
+          </div>
+          <div class="rule rise"></div>
+          <div class="title-slot">
+            <h1 class="rise" style="font-size:80px">备机读<br />默认 RC</h1>
+          </div>
+        </div>
+        <div class="mid">
+          <p class="line cascade" data-beat="0">备机读支持 RC 和 RR</p>
+          <p class="line cascade" data-beat="1">默认 RC，也可以改</p>
+          <p class="line cascade" data-beat="2">现有回放，不是默认关闭的新框架</p>
+          <p class="line cascade" data-beat="3">性能达到主机的百分之八十</p>
+          <p class="line cascade" data-beat="4">日志追上时，新鲜度小于一秒</p>
+        </div>
+        <div class="foot">
+          <p class="disclaimer">第三方解读，依据公开文档，非华为云官方发布</p>
+        </div>
+      </div>
+    </section>
+    <section id="point-3" class="clip" data-start="20" data-duration="8" data-track-index="0">
+      <div class="sheet">
+        <div class="top">
+          <div class="kicker-row rise">
+            <p class="kicker">GaussDB</p>
+            <p class="index">03  /  03</p>
+          </div>
+          <div class="rule rise"></div>
+          <div class="title-slot">
+            <h1 class="rise" style="font-size:80px">失败与回滚<br />写入审计</h1>
+          </div>
+        </div>
+        <div class="mid">
+          <p class="line cascade" data-beat="0">记下执行错误的 SQL</p>
+          <p class="line cascade" data-beat="1">ROLLBACK</p>
+          <p class="line cascade" data-beat="2">ROLLBACK TO SAVEPOINT</p>
+          <p class="line cascade" data-beat="3">ROLLBACK PREPARED</p>
+          <p class="line cascade" data-beat="4">纯文本，集中式和分布式</p>
+        </div>
+        <div class="foot">
+          <p class="disclaimer">第三方解读，依据公开文档，非华为云官方发布</p>
+        </div>
+      </div>
+    </section>
+    <section id="outro" class="clip" data-start="28" data-duration="4" data-track-index="0">
+      <div class="sheet">
+        <div class="top">
+          <div class="kicker-row rise">
+            <p class="kicker">GaussDB</p>
+            <p class="index">2026.10</p>
+          </div>
+          <div class="rule draw"></div>
+          <div class="title-slot">
+            <h1 class="rise" style="font-size:80px">以公告为准</h1>
+          </div>
+        </div>
+        <div class="mid">
+        </div>
+        <div class="foot">
+          <p class="disclaimer">第三方解读，依据公开文档，非华为云官方发布</p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var scene = params.get("scene");
+      if (scene) {
+        document.querySelectorAll(".clip").forEach(function (node) {
+          node.style.visibility = node.id === scene ? "visible" : "hidden";
+        });
+        var shown = document.getElementById(scene);
+        if (shown) {
+          shown.querySelectorAll(".rise, .cascade").forEach(function (node) {
+            node.style.opacity = "1";
+            node.style.transform = "none";
+          });
+        }
+        return;
+      }
+      var cues = [{"id":"hook","start":0,"end":4,"last":false},{"id":"point-1","start":4,"end":12,"last":false},{"id":"point-2","start":12,"end":20,"last":false},{"id":"point-3","start":20,"end":28,"last":false},{"id":"outro","start":28,"end":32,"last":true}];
+      var duration = 32;
+      var now = 0;
+      function clamp01(value) { return value < 0 ? 0 : value > 1 ? 1 : value; }
+      function easeOut(value) { return 1 - Math.pow(1 - value, 3); }
+      function easeIn(value) { return value * value; }
+      function place(node, opacity, y) {
+        node.style.opacity = String(opacity);
+        node.style.transform = "translateY(" + y.toFixed(2) + "px)";
+      }
+      var step = 1.55;
+      function renderAt(time) {
+        cues.forEach(function (cue) {
+          var local = time - cue.start;
+          document.querySelectorAll("#" + cue.id + " .rise").forEach(function (node, index) {
+            var eased = easeOut(clamp01((local - index * 0.08) / 0.45));
+            place(node, eased, 14 * (1 - eased));
+          });
+          document.querySelectorAll("#" + cue.id + " .cascade").forEach(function (node) {
+            var beat = Number(node.getAttribute("data-beat"));
+            var eased = easeOut(clamp01((local - (0.5 + beat * step)) / 0.4));
+            place(node, eased, 12 * (1 - eased));
+          });
+          var rule = document.querySelector("#" + cue.id + " .draw");
+          if (rule) {
+            rule.style.transformOrigin = "left center";
+            rule.style.transform = "scaleX(" + easeOut(clamp01(local / 2.6)).toFixed(3) + ")";
+          }
+          var sheet = document.querySelector("#" + cue.id + " .sheet");
+          if (!sheet) return;
+          if (cue.last || time < cue.end - 0.35) {
+            sheet.style.opacity = "1";
+            return;
+          }
+          var leave = easeIn(clamp01((time - (cue.end - 0.35)) / 0.35));
+          sheet.style.opacity = String(1 - leave);
+        });
+      }
+      function seek(time) {
+        now = Number(time) || 0;
+        renderAt(now);
+        return timeline;
+      }
+      var timeline = {
+        seek: seek,
+        time: function (time) { return arguments.length ? seek(time) : now; },
+        totalTime: function (time) { return arguments.length ? seek(time) : now; },
+        duration: function () { return duration; },
+        totalDuration: function () { return duration; },
+        pause: function () { return timeline; },
+        getChildren: function () { return []; }
+      };
+      window.__timelines = window.__timelines || {};
+      window.__timelines["releaseclip"] = timeline;
+      seek(0);
+    })();
+  </script>
+</body>
+</html>

@@ -7,6 +7,7 @@ export interface ProjectPaths {
   checklist: string;
   provenance: string;
   renderJob: string;
+  composition: string;
   mediaDir: string;
 }
 
@@ -28,6 +29,7 @@ export const DEFAULT_PATHS: ProjectPaths = {
   checklist: "review-checklist.md",
   provenance: "provenance.md",
   renderJob: "render-job.json",
+  composition: "composition/index.html",
   mediaDir: "media",
 };
 
