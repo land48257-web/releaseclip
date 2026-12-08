@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.env
+.env.*
+coverage/
+output/
+renders/
+*.mp4
+*.mov
+*.webm
+*.gif
+.DS_Store

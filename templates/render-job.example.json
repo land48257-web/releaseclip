@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "releaseclip": {
+    "tool": "releaseclip",
+    "kind": "hyperframes-handoff",
+    "status": "not-rendered",
+    "executed": false,
+    "hyperframesInvoked": false,
+    "note": "示例交接文件，不是某次命令的输出。releaseclip render 会按当前更新日志另写一份 render-job.json。两份都不会编码视频。"
+  },
+  "inputs": {
+    "changelog": {
+      "path": "changelog.md",
+      "present": true,
+      "sha256": null
+    },
+    "script": {
+      "path": "script.md",
+      "present": false,
+      "sha256": null
+    },
+    "provenance": {
+      "path": "provenance.md",
+      "present": true,
+      "sha256": null
+    }
+  },
+  "video": {
+    "aspect": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationHintSec": 34,
+    "durationTargetSec": { "min": 30, "max": 60 },
+    "fitsTarget": true,
+    "timingNote": "示例按每条更新 8 秒估算。人改过的口播见 script.example.md，那份是 45 秒。"
+  },
+  "audio": {
+    "music": "none",
+    "voiceover": "unspecified",
+    "reason": "默认不配背景音乐，避免使用未授权曲库。要加音乐或音效时，先写入 provenance.md。"
+  },
+  "hyperframes": {
+    "repository": "https://github.com/heygen-com/hyperframes",
+    "docs": "https://hyperframes.heygen.com/introduction",
+    "requiredByHyperframes": "Node.js 22.19+ 和 FFmpeg。这是 HyperFrames 的要求，不是 releaseclip 的要求。",
+    "invoked": false,
+    "suggestedCommands": [
+      "npx hyperframes init release-short",
+      "npx hyperframes preview",
+      "npx hyperframes render"
+    ],
+    "producer": {
+      "package": "@hyperframes/producer",
+      "createRenderJob": {
+        "fps": 30,
+        "quality": "draft",
+        "format": "mp4",
+        "entryFile": "index.html",
+        "videoFrameFormat": "png"
+      },
+      "fieldNotes": {
+        "fps": "整数，或 HyperFrames 支持的 { num, den } 分数帧率。",
+        "quality": "draft、standard、high 之一。这里用 draft，因为交接的是草稿而不是终版母带。",
+        "format": "mp4、webm、mov、gif、png-sequence、hls。短视频草稿用 mp4。",
+        "entryFile": "相对 HyperFrames 项目目录的入口 HTML，默认 index.html。",
+        "videoFrameFormat": "界面录屏建议 png，减少文字边缘的压缩脏边。取值 auto、jpg、png。"
+      }
+    },
+    "compositionAttributes": [
+      "data-composition-id",
+      "data-start",
+      "data-duration",
+      "data-width",
+      "data-height",
+      "data-track-index"
+    ],
+    "compositionSketch": "<div id=\"stage\" data-composition-id=\"releaseclip\" data-start=\"0\" data-duration=\"34\" data-width=\"1080\" data-height=\"1920\">\n  <!-- 只用 provenance.md 里已授权的素材。默认不要加 audio。 -->\n  <h1 class=\"clip\" data-start=\"0\" data-duration=\"5\" data-track-index=\"1\">岚记 1.4.0</h1>\n</div>"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "title": "岚记 1.4.0",
+      "startSec": 0,
+      "endSec": 5,
+      "sources": ["发布日期：2026-03-18"]
+    },
+    {
+      "id": "point-1",
+      "role": "point",
+      "title": "新增：批量改期",
+      "startSec": 5,
+      "endSec": 13,
+      "sources": ["在周视图里一次选中多个任务，拖到新的日期。"]
+    },
+    {
+      "id": "point-2",
+      "role": "point",
+      "title": "改进：导出周报",
+      "startSec": 13,
+      "endSec": 21,
+      "sources": ["周报导出改为本地 Markdown，文件只包含勾选的项目。"]
+    },
+    {
+      "id": "point-3",
+      "role": "point",
+      "title": "修复",
+      "startSec": 21,
+      "endSec": 29,
+      "sources": ["修复深色模式下筛选条对比度不足的问题。"]
+    },
+    {
+      "id": "outro",
+      "role": "outro",
+      "title": "结尾",
+      "startSec": 29,
+      "endSec": 34,
+      "sources": []
+    }
+  ],
+  "nextSteps": [
+    "先改 script.md，再逐项完成 review-checklist.md。",
+    "素材只用来源记录里已授权的本地文件。",
+    "另建 HyperFrames 项目后，把 compositionSketch 当作 HTML 起点，不要在本目录里假设已经安装 HyperFrames。",
+    "在 HyperFrames 项目里自行运行 npx hyperframes preview，确认后再 npx hyperframes render。",
+    "releaseclip 不上传、不代发。"
+  ]
+}
